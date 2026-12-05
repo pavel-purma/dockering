@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the Linux update end-to-end test through Docker (REL-085; plan docs/plan/features/linux-appimage-updates.md §6.5).
+# Run the Linux update end-to-end test through Docker (REL-085).
 #
 #   run.sh <image> --old <old.AppImage> --new <new.AppImage> [--scenario s1|s2|s3|s4|all] [--leg extract|fuse|both]
 #          [--version X.Y.Z] [--out DIR]

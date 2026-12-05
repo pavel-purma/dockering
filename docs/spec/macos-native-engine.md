@@ -2,8 +2,8 @@
 
 - **Status:** deferred <!-- researched; not scheduled for v1 -->
 - **Requirement prefix:** ENG (ENG-030…033 are binding in v1; ENG-120…125 are future)
-- **Backend spec:** [20-engine-backends.md §7](../20-engine-backends.md#7-future-backend-apple-container-macos-native-deferred-not-in-v1)
-- **Decision:** [ADR-0005](../../plan/adr/0005-backend-extensibility-apple-container.md)
+- **Backend spec:** [20-engine-backends.md §7](20-engine-backends.md#7-future-backend-apple-container-macos-native-deferred-not-in-v1)
+- **Decision:** [ADR-0005](10-architecture.md#9-design-decisions)
 
 ## Why deferred
 

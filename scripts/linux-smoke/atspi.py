@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AT-SPI assertions of the Dockering Linux smoke test (REL-074).
 
-Plan: docs/plan/features/linux-install-smoke-test.md. GPUI publishes its accessibility tree over AT-SPI on
+Docs: docs/release.md (Linux smoke test). GPUI publishes its accessibility tree over AT-SPI on
 X11 and on Wayland, so the test asks the running app which page is selected and which named controls it
 shows, without pixel coordinates or fonts.
 

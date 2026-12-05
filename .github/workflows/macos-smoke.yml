@@ -1,5 +1,5 @@
 # Install-and-launch smoke test of the published macOS packages (REL-078, REL-079).
-# Plan: docs/plan/features/linux-install-smoke-test.md (§11). The logic lives in scripts/macos-smoke/; the download and
+# Docs: docs/release.md (macOS smoke test). The logic lives in scripts/macos-smoke/; the download and
 # verification are scripts/linux-smoke/fetch.sh with PLATFORM=macos, shared with the Linux smoke test.
 # Run it for a tag, or for a release run that has not been published yet: docs/release.md, "Smoke tests".
 name: macOS smoke

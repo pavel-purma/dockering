@@ -2,7 +2,7 @@
 # Run the self-test of the Linux smoke test (plan task 3; REL-072..075): the harness must fail when it should.
 # Pulls an Ubuntu image, installs the .deb in a fresh container and runs run.sh against deliberately broken inputs
 # (selftest-entry.sh, with stub-app.sh as the defective application); each control states which checks must FAIL.
-# Plan: docs/plan/features/linux-install-smoke-test.md. Used by linux-smoke.yml (job selftest) and by developers.
+# Linux smoke test (docs/release.md). Used by linux-smoke.yml (job selftest) and by developers.
 #   selftest.sh <pkg-dir> <out-dir> <version> [<image>...]
 # pkg-dir holds the packages and packages.sha256 (fetch.sh writes them); out-dir collects the evidence; the images
 # default to the Ubuntu 24.04 mirror and Docker Hub as its fallback.

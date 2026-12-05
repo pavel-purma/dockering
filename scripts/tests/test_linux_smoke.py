@@ -7,7 +7,7 @@ Lowest layer that proves each requirement:
   PATH, so the checksum and attestation gates, the argument validation and the container command line are
   real code paths with scripted answers;
 - contract tests read the workflow, the container-side scripts, the README and the app sources and check that
-  they agree with each other and with spec section 8 (docs/spec/features/distribution.md). A UI rename or a
+  they agree with each other and with spec section 8 (docs/spec/distribution.md). A UI rename or a
   changed chord then fails the pull request that makes it, not the weekly run;
 - that the harness fails when it should needs a real container: scripts/linux-smoke/selftest.sh, run by the
   `selftest` job of the workflow.
@@ -29,7 +29,7 @@ SMOKE = Path(os.environ.get("SMOKE_SCRIPT_DIR") or ROOT / "scripts/linux-smoke")
 FETCH = SMOKE / "fetch.sh"
 LEG = SMOKE / "leg.sh"
 WORKFLOW = ROOT / ".github/workflows/linux-smoke.yml"
-SPEC = ROOT / "docs/spec/features/distribution.md"
+SPEC = ROOT / "docs/spec/distribution.md"
 BASH = (
     str(Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git/bin/bash.exe")
     if os.name == "nt"
@@ -1240,7 +1240,7 @@ class ScriptContractTests(ContractCase):
         self.assertFound(r'for attempt in 1 2; do\n\s+nav_key "\$chord"', self.run_sh, "run.sh (the retry loop sets attempt)")
 
     def test_rel_075_smoke_launches_disable_updates(self):
-        """No smoke test checks for updates (REL-085, plan §3 decision 14): every place that launches the app sets the variable."""
+        """No smoke test checks for updates (REL-085): every place that launches the app sets the variable."""
         variable = "DOCKERING_DISABLE_UPDATES=1"
         macos = read(ROOT / "scripts/macos-smoke/run.sh")
         scripts = {

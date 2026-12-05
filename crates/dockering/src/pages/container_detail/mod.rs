@@ -1,4 +1,4 @@
-//! Container detail page (`docs/spec/features/container-detail.md`, CDT-001…082; logs,
+//! Container detail page (`docs/spec/container-detail.md`, CDT-001…082; logs,
 //! terminal and stats specs; keyboard.md KBD-040…070).
 //!
 //! Structure:

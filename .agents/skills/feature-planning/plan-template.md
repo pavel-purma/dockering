@@ -2,7 +2,7 @@
 
 - **Slug:** `<slug>`
 - **Status:** draft <!-- draft | approved | in-progress | done | abandoned -->
-- **Spec:** [docs/spec/features/<area>.md](../../spec/features/<area>.md)
+- **Spec:** [docs/spec/<area>.md](../spec/<area>.md)
 - **Milestone:** M<n>
 - **Requirement IDs:** <e.g. CON-040, CON-041 (new) · CON-020 (changed)>
 - **Created:** YYYY-MM-DD

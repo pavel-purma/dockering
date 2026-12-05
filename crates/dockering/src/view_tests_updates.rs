@@ -718,7 +718,7 @@ fn upd_015_button_follows_offer_stage(cx: &mut TestAppContext) {
     let h = start(cx, Setup::default());
     h.wait_containers(cx);
     assert!(!shown(&h, cx, "title-update"), "no offer: no button");
-    // Every row of the stage table (plan §6.2): (offer, shown, tooltip).
+    // Every stage of UPD-015: (offer, shown, tooltip).
     let rows: Vec<(Option<UpdateOffer>, bool, Option<&str>)> = vec![
         (None, false, None),
         (install("9.9.9", OfferStage::Downloading), false, None),

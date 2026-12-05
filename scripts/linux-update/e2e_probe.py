@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Probes of the Linux update end-to-end test that need no accessibility tree (REL-085; plan linux-appimage-updates §6.5).
+"""Probes of the Linux update end-to-end test that need no accessibility tree (REL-085).
 
 s1.sh runs these next to atspi_update.py. The `check` subcommands print one `name PASS|FAIL|INFO detail` line, the format of
 scripts/linux-smoke/run.sh, and exit 1 on a FAIL; the others print plain values for the shell.

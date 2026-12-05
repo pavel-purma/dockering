@@ -1,4 +1,4 @@
-//! Tier 1 of the update end-to-end plan (REL-085; `docs/plan/features/linux-appimage-updates.md`
+//! Tier 1 of the update end-to-end tests (REL-085;
 //! §6.5 and §8; UPD-001…004, 006, 011…014, 017): the whole mechanism **below the UI** over
 //! **real HTTP**. A real `reqwest` client (`GithubSource::with_base`) talks to an in-process
 //! [`LoopbackServer`] that serves a signed `dockering-update.json`, its `.minisig` and the

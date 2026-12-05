@@ -6,7 +6,7 @@
 //!   never fire inside a text input, the code editor, or the terminal (KBD-008 by construction).
 //! - KBD-085 (S-8): GPUI matches *logical* keys. On Windows the platform mapper can map a
 //!   binding to its US-QWERTY physical key (`use_key_equivalents`), so digit/punctuation chords
-//!   are loaded through it; see `docs/plan/spikes/2026-10-s8-focus-keys.md`.
+//!   are loaded through it (spec keyboard.md, KBD-085).
 //! - KBD-081: a future `keymap.toml` only has to produce more [`BindingSpec`]s.
 
 use gpui_kit::{Action, App, KeyBinding, KeyBindingContextPredicate};
@@ -44,7 +44,7 @@ impl Os {
     }
 }
 
-/// Key contexts (spec keyboard plan §6.1). `Workspace` is the root.
+/// Key contexts (KBD-002). `Workspace` is the root.
 pub mod ctx {
     pub const WORKSPACE: &str = "Workspace";
     pub const SIDEBAR: &str = "Sidebar";
@@ -156,7 +156,7 @@ const PAL: Option<&str> = Some(PALETTE);
 /// The logs search input (its own `enter` binding would otherwise win, S-8).
 const LGS: Option<&str> = Some("Logs > Input");
 
-/// The default keymap. Mirrors the tables in `docs/spec/features/keyboard.md`.
+/// The default keymap. Mirrors the tables in `docs/spec/keyboard.md`.
 pub static DEFAULT_KEYMAP: &[BindingSpec] = &[
     // ── global (Workspace) ──────────────────────────────────────────────────────────────
     b!(

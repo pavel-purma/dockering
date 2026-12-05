@@ -2,7 +2,6 @@
 
 - **Status:** implemented (2026-10-02; *Combined* grouping and the Settings-only label key, CON-010/011/013 changed and CON-014 new, implemented 2026-10-11)
 - **Requirement prefix:** CON
-- **Plan:** no per-feature plan; built in milestones M2 and M5 of the [v1 plan](../../plan/README.md). 2026-10-11 changes: [group-by-combined](../../plan/features/group-by-combined.md) (done)
 
 ## User stories
 
@@ -19,7 +18,7 @@
 | CON-003 | Sort by Name, Image, Status, Created, CPU, and Memory (header click or `Mod+Shift+O`). Inside groups, members sort by the same key. Groups sort by name, or by their first member under the active key. |
 | CON-004 | Filter: a segmented control *All* / *Running* / *Stopped* (the selection persists per engine). |
 | CON-005 | Search per SHL-006. A match in a group member auto-expands that group. |
-| CON-010 | **Group by**: *Combined* (default) / *Compose project* / *None* / *Label*. The header control is a field: a recessed *Group by* caption, then the selected mode name and a caret, in the same outline chrome as the search input. The caption never changes; the value is its own element. It opens a menu with the four modes, *Combined* first. The label key that *Combined* and *Label* use is never shown or entered on this page: it is a setting (CON-014, SET-020). Rules in [21 §4](../21-engine-api-contract.md#4-grouping-rules-con-010). |
+| CON-010 | **Group by**: *Combined* (default) / *Compose project* / *None* / *Label*. The header control is a field: a recessed *Group by* caption, then the selected mode name and a caret, in the same outline chrome as the search input. The caption never changes; the value is its own element. It opens a menu with the four modes, *Combined* first. The label key that *Combined* and *Label* use is never shown or entered on this page: it is a setting (CON-014, SET-020). Rules in [21 §4](21-engine-api-contract.md#4-grouping-rules-con-010). |
 | CON-011 | A group row is visibly a group header: a tinted band with an accent stripe on its left edge, a disclosure chevron, a stack icon, the group name with a "compose" tag (a group made by a label has a "label" tag instead, and the label `key=value` as that tag's tooltip), summed CPU and memory, and group actions (Start all / Stop all / Restart all / Delete all). Groups are **expanded by default**, so every container is visible; the expanded state persists per engine and project. A click anywhere on the group row expands/collapses it. |
 | CON-012 | Group rows display the working directory as a tooltip, from `com.docker.compose.project.working_dir`. |
 | CON-013 | **Group action semantics.** *Start all*: members start in Compose dependency order when `com.docker.compose.depends_on` labels exist, otherwise in parallel (limit 4). *Stop all*: reverse order, then parallel. *Restart all* = stop all + start all. *Delete all*: the confirm dialog lists the members. Running members need *Force* (checkbox, off by default). For a Compose group, project **networks and volumes are kept** and the dialog says so ("use `docker compose down` to remove networks/volumes"); a label group has no such note. One-off containers (`com.docker.compose.oneoff=True`) are included and marked. Partial failures are reported per member in one notification. |
@@ -32,7 +31,7 @@
 | CON-031 | Optimistic UI: an action immediately shows a spinner on the row. The final state comes from the refetch, and the row is never guessed. |
 | CON-032 | Empty state: "No containers yet". When the engine has images, a *Run an image* CTA links to Images. |
 | CON-033 | A click anywhere on an item row, or `Enter`, opens [container detail](container-detail.md). |
-| CON-034 | Keyboard: all list, group, selection, and row actions are operable from the keyboard per [keyboard.md](keyboard.md) KBD-030…039 (single-letter row actions, `←/→` collapse/expand groups, `Space` select, `Shift+F10` context menu). `Enter` in the search field hands focus to the first matching item row (KBD-094), and the list keeps its search, filter, sort, selection, cursor and scroll when the user returns from a detail (SHL-014). *(planned 2026-10-10)* |
+| CON-034 | Keyboard: all list, group, selection, and row actions are operable from the keyboard per [keyboard.md](keyboard.md) KBD-030…039 (single-letter row actions, `←/→` collapse/expand groups, `Space` select, `Shift+F10` context menu). `Enter` in the search field hands focus to the first matching item row (KBD-094), and the list keeps its search, filter, sort, selection, cursor and scroll when the user returns from a detail (SHL-014). *(implemented 2026-10-10)* |
 
 ## UI flow
 
@@ -54,7 +53,7 @@ Containers page ──(double-click row)──▶ Container detail (Overview)
 
 ## Acceptance
 
-Manual, on real engines: tracked in the [release checklist](../../plan/release-checklist.md).
+Manual, on real engines: tracked in the [release checklist](../release-checklist.md).
 
 - [ ] `docker compose up` of a 3-service project shows one expanded group with 3 rows; clicking the group row collapses it. (Automated with `FakeEngine`: `con_010_compose_group_expanded_then_collapses`, `con_033_row_click_toggles_group_and_opens_item`.)
 - [ ] Stopping a group stops all members. (Automated: `con_013_stop_all_stops_running_members`.)

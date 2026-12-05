@@ -55,14 +55,14 @@ One line per merged change that touched the spec (`spec_files` is not empty: any
 in the format already used at the top of the file:
 
 ```
-- YYYY-MM-DD · <area> · <summary> · [plan](../plan/features/<slug>.md)
+- YYYY-MM-DD · <area> · <summary> · [PR #n](https://github.com/pavel-purma/dockering/pull/n)
 ```
 
 - **Date:** the commit date of the change, so lines stay in chronological order. A new line goes above older ones, by date.
 - **Area:** the feature spec's name (`containers`, `engines`, `distribution`, …), `a/b` (at most three) when several are touched, `release` for `distribution.md`, `ci` for `50-build-and-release.md`, `architecture` for `10-architecture.md`, `engines` for specs 20 and 21, `ui` for `30-ui-shell.md`. Ignore `docs/spec/README.md`, which only carries status lines.
 - **Summary:** what the requirement text now says: requirement IDs added, changed or struck, status changes, contract changes. Read the diff of the spec files and the PR text. Say what changed in the spec, not how the code was written.
-- **Link:** `[plan](../plan/features/<slug>.md)` for a slug in the commit's `plans` (with two, the one the commit created; `release-checklist.md` is not a plan); otherwise `[PR #n](https://github.com/pavel-purma/dockering/pull/n)`.
-- Several commits of one plan become one line. Never duplicate a line that is already in the file (search for the PR number, the plan slug and the requirement IDs first: older hand-written lines may carry none of the first two).
+- **Link:** `[PR #n](https://github.com/pavel-purma/dockering/pull/n)`. Never link a plan: plans are deleted when their feature is completed, so the link would break.
+- Several commits of one plan (the same slug in their `plans`) become one line, linking the PR that created the plan. Never duplicate a line that is already in the file (search for the PR number, the plan slug and the requirement IDs first: older hand-written lines may carry none of the first two).
 - A release that only adds docs outside `docs/spec/**` adds nothing here.
 
 ## Coverage table (in the PR body)

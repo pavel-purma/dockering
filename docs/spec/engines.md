@@ -1,8 +1,7 @@
 # Feature: Engine connections & switching
 
-- **Status:** implemented (2026-10-04, including WSLC repairs ENG-126…136; cross-OS release validation remains open in the plan; status-bar change to ENG-108/110/136 in progress since 2026-10-05; WSLC no-session state ENG-137…141 planned 2026-10-11; engine picker moved to the sidebar and status bar, ENG-165/166, planned 2026-11-15)
-- **Requirement prefix:** ENG (backend reqs ENG-001…025 live in [20-engine-backends.md](../20-engine-backends.md))
-- **Plan:** built in milestones M1, M2, M7, M8, and M9; scan/defaults: [engine-scan-and-defaults](../../plan/features/engine-scan-and-defaults.md) (done); WSLC repairs: [wslc-integration-repair](../../plan/features/wslc-integration-repair.md) (done; completion evidence/release gates); status bar: [status-bar-engine-label](../../plan/features/status-bar-engine-label.md) (approved, in progress); WSLC no-session state: [wslc-no-session-start](../../plan/features/wslc-no-session-start.md) (draft); engine picker placement: [engine-picker-sidebar](../../plan/features/engine-picker-sidebar.md) (approved, in progress)
+- **Status:** implemented (2026-10-04, including WSLC repairs ENG-126…136; status bar ENG-108/110/136 2026-10-05; WSLC no-session state ENG-137…141 2026-10-11; engine picker in the sidebar and status bar ENG-165/166 2026-11-15, its manual checks open in the [release checklist](../release-checklist.md))
+- **Requirement prefix:** ENG (backend reqs ENG-001…025 live in [20-engine-backends.md](20-engine-backends.md))
 
 ## User stories
 
@@ -34,7 +33,7 @@
 
 ### Engine picker in the sidebar and status bar (planned 2026-11-15)
 
-The engine switcher button moves out of the title bar. The active engine is shown at the bottom of the sidebar and at the start of the status bar, and both open the switcher, which becomes a modal panel like the command palette (ENG-101). The plan is [engine-picker-sidebar](../../plan/features/engine-picker-sidebar.md).
+The engine switcher button moves out of the title bar. The active engine is shown at the bottom of the sidebar and at the start of the status bar, and both open the switcher, which becomes a modal panel like the command palette (ENG-101).
 
 | ID | Requirement |
 |---|---|
@@ -47,7 +46,7 @@ Docker Desktop, and Docker inside a WSL distro, can be installed but not running
 
 ### WSLC no-session state (planned 2026-10-11)
 
-WSLC runs containers in a per-user *session* (spec 20 §5.1). The service creates the caller's default session when a `wslc` command first needs it, and it can be gone later (after a reboot, a `wslc system session terminate`, or possibly an idle shutdown). Today Dockering reports `session 'default' not found` as a connection failure and retries with backoff. The plan is [wslc-no-session-start](../../plan/features/wslc-no-session-start.md).
+WSLC runs containers in a per-user *session* (spec 20 §5.1). The service creates the caller's default session when a `wslc` command first needs it, and it can be gone later (after a reboot, a `wslc system session terminate`, or possibly an idle shutdown). Today Dockering reports `session 'default' not found` as a connection failure and retries with backoff.
 
 | ID | Requirement |
 |---|---|
@@ -59,7 +58,7 @@ WSLC runs containers in a per-user *session* (spec 20 §5.1). The service create
 
 ### WSLC repairs (implemented 2026-10-04)
 
-The stable IDs below describe implemented behavior. ENG-120…125 remain reserved for the deferred macOS backend. See the plan completion record for actual Windows tests/live evidence and open cross-OS release validation; native CreateContainer remains separately deferred.
+The stable IDs below describe implemented behavior. ENG-120…125 remain reserved for the deferred macOS backend. Native CreateContainer remains separately deferred.
 
 | ID | Requirement |
 |---|---|
@@ -92,7 +91,7 @@ No-session start (planned): `EngineFactory::start_prompt`, `EngineFactory::start
 
 ## Acceptance
 
-Manual, on real engines: tracked in the [release checklist](../../plan/release-checklist.md) §3.
+Manual, on real engines: tracked in the [release checklist](../release-checklist.md) §3.
 
 - [ ] On Windows with Docker Desktop, Ubuntu+dockerd, and WSLC, all three appear and each can be browsed.
 - [ ] Killing dockerd while connected shows *Reconnecting…* and recovers automatically when it returns. (Automated with `FakeEngine`: `eng_021_*`, `eng_022_reconnect_emits_event`.)
@@ -127,7 +126,7 @@ Manual, on real engines: tracked in the [release checklist](../../plan/release-c
 
 ## WSLC repair verification (2026-10-04)
 
-Windows workspace PASS: WSLC 183 passed/18 live opt-in ignores, hub 77/UI 243 passed. Expanded `eng_127_128_normal_user_hello_world_acceptance` separately passed (1 test, 20.03 s). Full provenance, exact command and coverage are in [plan §8/completion](../../plan/features/wslc-integration-repair.md).
+Windows workspace PASS: WSLC 183 passed/18 live opt-in ignores, hub 77/UI 243 passed. Expanded `eng_127_128_normal_user_hello_world_acceptance` separately passed (1 test, 20.03 s).
 
 | ID | Actual passing tests (module prefixes omitted) |
 |---|---|

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One fresh container is one scenario on one leg of the Linux update end-to-end test: install the harness tools, make an
-# unprivileged user and run the scenario as that user. Plan: docs/plan/features/linux-appimage-updates.md §6.5 (REL-085).
+# unprivileged user and run the scenario as that user. REL-085.
 # Started by run.sh.
 #   entry.sh <scenario>        s1 | s2 | s3 | s4   (all four run scripts/linux-update/s1.sh with E2E_SCENARIO set)
 # env:  E2E_LEG       extract | fuse (default extract)

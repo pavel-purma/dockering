@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-test of the Linux update runner (REL-085; plan linux-appimage-updates §6.5 "selftest"): the harness must FAIL when it should.
+# Self-test of the Linux update runner (REL-085): the harness must FAIL when it should.
 # Runs s1.sh, the scenario core of run.sh (all of S1-S4: E2E_SCENARIO picks one), against a test double of the app (stub-app.sh,
 # stub_app.py) that carries one known defect per control, with stub-atspi.py answering for the accessibility tree. Each control
 # names the checks that must FAIL (and the ones that must be SKIPped as a consequence); any other FAIL, a missing FAIL, another SKIP

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AT-SPI assertions of the Linux update end-to-end test (REL-085, UPD-015; plan linux-appimage-updates §6.5).
+"""AT-SPI assertions of the Linux update end-to-end test (REL-085, UPD-015).
 
 Like scripts/linux-smoke/atspi.py (whose helpers are copied, not imported: that harness is release-gating and stays
 untouched), for the update scenarios. GPUI publishes its accessibility tree over AT-SPI; only controls with an accessible

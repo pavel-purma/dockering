@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One fresh container is one leg: install the package like a user, add the headless harness, run every scenario.
-# Plan: docs/plan/features/linux-install-smoke-test.md (REL-070..077). Started by leg.sh.
+# Linux smoke test (REL-070..077; docs/release.md). Started by leg.sh.
 #   entry.sh <deb|tar>        deb: Ubuntu (apt resolves the declared Depends); tar: Fedora and Arch
 # env:  EXPECTED_VERSION  required, for example 0.2.0
 #       PKG_DIR           read-only mount holding the three packages (default /pkg)
@@ -14,7 +14,7 @@ export PKG_DIR="${PKG_DIR:-/pkg}" EXPECTED_VERSION
 # shellcheck source=/dev/null
 . /etc/os-release
 LEG="${LEG:-$ID}"
-# no launch of the app in this container checks for updates (REL-085, plan §3 decision 14); run.sh sets it again at the launch
+# no launch of the app in this container checks for updates (REL-085); run.sh sets it again at the launch
 export DOCKERING_DISABLE_UPDATES=1
 export LANG=C.UTF-8 DEBIAN_FRONTEND=noninteractive
 t0=$(date +%s)

@@ -2,7 +2,7 @@
 //! UPD-017).
 //!
 //! No UI and no runtime of its own: async operations run on the caller's Tokio runtime (the
-//! hub's, via `dk-hub`'s `UpdateService`). See `docs/spec/features/distribution.md` §7.
+//! hub's, via `dk-hub`'s `UpdateService`). See `docs/spec/distribution.md` §7.
 
 #![deny(unsafe_code)]
 

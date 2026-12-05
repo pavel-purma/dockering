@@ -43,7 +43,7 @@ impl Command {
     }
 }
 
-/// How the title-bar button looks and what it does for one offer (the table of plan §6.2).
+/// How the title-bar button looks and what it does for one offer (the stages of UPD-015).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ButtonSpec {
     /// The offered version (feeds the accessible name).
@@ -267,7 +267,7 @@ mod tests {
             Some(Notes),
         ));
         let busy: Look = Some((false, true, None, None));
-        // (offer, applying here, accent, busy, tooltip, command): every row of plan §6.2.
+        // (offer, applying here, accent, busy, tooltip, command): every stage of UPD-015.
         let rows: Vec<(UpdateOffer, bool, Look)> = vec![
             // *Downloading*: hidden (the status bar shows the progress)
             (offer(Install, Downloading), false, None),

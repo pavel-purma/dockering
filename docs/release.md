@@ -2,21 +2,21 @@
 
 The repository is public. Releases so far are unsigned for all six supported targets, and they stay
 unsigned until a certificate provider is set up; the workflow keeps the hooks for it ([signing.md](signing.md)).
-macOS notarization, winget, and the release bot stay deferred, and so does the updater: it is its own switch (`UPDATER=none|all`,
-REL-083, unset today), independent of OS signing, and the app side of it is still being built. The workflow always creates a **draft**;
-publication is a separate maintainer action. See [the specification](spec/features/distribution.md),
-the [signing guide](signing.md) and the [first-release plan](plan/features/unsigned-first-release.md).
+macOS notarization, winget, and the release bot stay deferred. The updater is its own switch (`UPDATER=none|all`,
+REL-083), independent of OS signing, and is `all` since v0.5.0. The workflow always creates a **draft**;
+publication is a separate maintainer action. See [the specification](spec/distribution.md) and
+the [signing guide](signing.md).
 
 **Releases are cut with the `/release` skill** ([`.agents/skills/release`](../.agents/skills/release/SKILL.md),
 REL-018). The rest of this page is what it automates, so a maintainer can follow or repeat any step by hand.
 
 | Release | Published | Release commit | Record |
 |---|---|---|---|
-| [0.5.0](https://github.com/pavel-purma/dockering/releases/tag/v0.5.0) | 2026-11-18 08:18 UTC | [`ffb9f4a`](https://github.com/pavel-purma/dockering/commit/ffb9f4a5f6f5f9e2b7f66073f07b9f933f832b1a) | [checklist](plan/release-checklist.md#evidence-for-v050); first release with the updater (unsigned manifest) |
-| [0.4.0](https://github.com/pavel-purma/dockering/releases/tag/v0.4.0) | 2026-10-23 07:37 UTC | [`6569447`](https://github.com/pavel-purma/dockering/commit/6569447b58d33b9cc9f9a2fca02d0fc862e6c64f) | [checklist](plan/release-checklist.md#evidence-for-v040) |
-| [0.3.0](https://github.com/pavel-purma/dockering/releases/tag/v0.3.0) | 2026-10-11 17:29 UTC | [`7bef9c1`](https://github.com/pavel-purma/dockering/commit/7bef9c151f8246801a6d00a10a64e1157e8cda35) | [checklist](plan/release-checklist.md#evidence-for-v030) |
-| [0.2.0](https://github.com/pavel-purma/dockering/releases/tag/v0.2.0) | 2026-10-06 00:37 UTC | [`2d25f6c`](https://github.com/pavel-purma/dockering/commit/2d25f6c108f2749f7a2225b4b968742516713d23) | [checklist](plan/release-checklist.md#evidence-for-v020); a first build (`813f543`) crashed at launch after an upgrade and was withdrawn |
-| [0.1.0](https://github.com/pavel-purma/dockering/releases/tag/v0.1.0) | 2026-10-04 20:09 UTC | [`041d8fa`](https://github.com/pavel-purma/dockering/commit/041d8fac06f1a2d26a61ed5e13ad16f47371f628) | [checklist](plan/release-checklist.md#evidence-for-v010) |
+| [0.5.0](https://github.com/pavel-purma/dockering/releases/tag/v0.5.0) | 2026-11-18 08:18 UTC | [`ffb9f4a`](https://github.com/pavel-purma/dockering/commit/ffb9f4a5f6f5f9e2b7f66073f07b9f933f832b1a) | [checklist](release-checklist.md#evidence-for-v050); first release with the updater (unsigned manifest) |
+| [0.4.0](https://github.com/pavel-purma/dockering/releases/tag/v0.4.0) | 2026-10-23 07:37 UTC | [`6569447`](https://github.com/pavel-purma/dockering/commit/6569447b58d33b9cc9f9a2fca02d0fc862e6c64f) | [checklist](release-checklist.md#evidence-for-v040) |
+| [0.3.0](https://github.com/pavel-purma/dockering/releases/tag/v0.3.0) | 2026-10-11 17:29 UTC | [`7bef9c1`](https://github.com/pavel-purma/dockering/commit/7bef9c151f8246801a6d00a10a64e1157e8cda35) | [checklist](release-checklist.md#evidence-for-v030) |
+| [0.2.0](https://github.com/pavel-purma/dockering/releases/tag/v0.2.0) | 2026-10-06 00:37 UTC | [`2d25f6c`](https://github.com/pavel-purma/dockering/commit/2d25f6c108f2749f7a2225b4b968742516713d23) | [checklist](release-checklist.md#evidence-for-v020); a first build (`813f543`) crashed at launch after an upgrade and was withdrawn |
+| [0.1.0](https://github.com/pavel-purma/dockering/releases/tag/v0.1.0) | 2026-10-04 20:09 UTC | [`041d8fa`](https://github.com/pavel-purma/dockering/commit/041d8fac06f1a2d26a61ed5e13ad16f47371f628) | [checklist](release-checklist.md#evidence-for-v010) |
 
 ## Later releases
 
@@ -55,7 +55,7 @@ from whatever state it finds if a run is interrupted.
    `Cargo.toml`, run `cargo update --workspace` (only the nine workspace crates change in `Cargo.lock`), and add a
    `## [X.Y.Z] - YYYY-MM-DD` section to `CHANGELOG.md` (`release.yml` fails without it and uses it as the release
    notes) and the matching lines to `docs/spec/CHANGELOG.md`. Check with `cargo xtask release-verify --version X.Y.Z`.
-   Copy the latest section of the [release checklist](plan/release-checklist.md) for the new version.
+   Copy the latest section of the [release checklist](release-checklist.md) for the new version.
 2. **Pull request.** Title `chore(release): vX.Y.Z`; squash-merge once every check is green. `main` requires
    `CI gate` and `conventional commit title` (REL-080) and GitHub refuses the merge until both pass. Only the
    maintainer can bypass, from the PR UI; the release skill never does.
@@ -136,8 +136,7 @@ from whatever state it finds if a run is interrupted.
 ## Linux smoke test
 
 `release.yml` builds and inspects the Linux packages but does not run them. The `Linux smoke` workflow
-(`.github/workflows/linux-smoke.yml`; [REL-070…077](spec/features/distribution.md#8-install-and-launch-smoke-test-linux-and-macos-rel-070079),
-[plan](plan/features/linux-install-smoke-test.md)) tests the x86_64 `.deb`, `.tar.gz` and
+(`.github/workflows/linux-smoke.yml`; [REL-070…077](spec/distribution.md#8-install-and-launch-smoke-test-linux-and-macos-rel-070079)) tests the x86_64 `.deb`, `.tar.gz` and
 `.AppImage` of a **published** release, or of a draft through the [draft gate](#draft-gate). It downloads them, verifies their checksums and attestations, installs them in clean Ubuntu 24.04,
 Ubuntu 26.04, Fedora (latest) and Arch Linux (latest) containers, starts the app on Xvfb (X11) and on headless
 sway (Wayland), walks the pages with the keyboard, quits, and keeps screenshots. It also runs the AppImage and
@@ -170,7 +169,22 @@ keeps two artifacts on the run page for 14 days; `<slug>` is `ubuntu-24.04`, `ub
 uploaded unzipped. Use `-p 'smoke-*'` for the four evidence artifacts (each holds its own contact sheet), or open the
 run page to see a contact sheet.
 
-What each check means is in [the plan](plan/features/linux-install-smoke-test.md#62-what-a-leg-checks).
+What the checks mean (each is a `PASS`, `FAIL` or `INFO` line in `results.txt`):
+
+| Check | Meaning |
+|---|---|
+| `version` | `dockering --version` prints `dockering <tag version>` |
+| `libraries`, `install_files`, `desktop_entry` | `.deb` and tar: `ldd` resolves everything; licence files, desktop entry and 512 px icon exist; `desktop-file-validate` passes |
+| `libc_floor` | `.deb`: the declared `libc6 (>= N)` is at least the highest `GLIBC_` the binary needs (`INFO` until REL-073 is fixed) |
+| `window`, `window_identity` | a window appears within 40 s; `WM_CLASS` / `app_id` is `dev.dockering.Dockering` |
+| `first_paint`, `first_frame_stable`, `alive` | more than 200 colours on screen, then two frames 1 s apart differ by under 500 px |
+| `atspi_tree`, `keys_*`, `click_*`, `page_*` | the accessibility tree is reachable; `Mod+2`, `Mod+3`, `Mod+4`, `Mod+,`, `Mod+1` select each page; each sidebar item activates through the accessibility API; each page shows its named controls |
+| `clean_quit` | exit status 0 within 10 s |
+| `state_saved` | `state.json` holds `last_run_version` equal to the tag's version |
+| `no_crash`, `log_clean` | no crash file, no panic; no WARN or ERROR beyond the allowlist in `run.sh` |
+
+Scenarios: `demo` on X11 and Wayland, `upgrade` (a profile from 0.0.1, no engine, so the first-run screen and the
+"Updated to" notice show) and the AppImage on X11.
 
 **Reproduce a leg locally.** Needs Docker and a logged-in `gh`. `fetch.sh` downloads and verifies the packages as the
 workflow does; `leg.sh` runs one leg in a container and writes its evidence to the output directory:
@@ -205,7 +219,7 @@ drift in the distribution or in a harness tool.
 **Limits.** The test starts the app with `--demo` or with no engine at all, so it does not prove the Docker connection
 or any real engine; that stays a manual checklist item. It renders in software (Mesa llvmpipe), so GPU-driver problems
 stay manual too. The published `.deb` declares plain `libc6` although the binary needs glibc 2.39
-([finding F1](plan/features/linux-install-smoke-test.md#65-what-the-spike-showed), REL-073): until a release ships the
+(REL-073): until a release ships the
 fix, the `libc_floor` check shows `INFO` and does not fail the run.
 
 ## Draft gate
@@ -233,8 +247,7 @@ artifacts expire after GitHub's artifact retention period, so a draft left that 
 ## macOS smoke test
 
 The `macOS smoke` workflow (`.github/workflows/macos-smoke.yml`;
-[REL-078](spec/features/distribution.md#8-install-and-launch-smoke-test-linux-and-macos-rel-070079),
-[plan §10](plan/features/linux-install-smoke-test.md#10-macos-rel-078-rel-079)) does for the `.dmg` what the Linux test does for
+[REL-078](spec/distribution.md#8-install-and-launch-smoke-test-linux-and-macos-rel-070079)) does for the `.dmg` what the Linux test does for
 the Linux packages. It downloads the `.dmg` of each architecture, verifies it as above, and on hosted macOS 15 (Apple
 silicon), macOS 15 (Intel) and macOS 26 (Apple silicon) runners it mounts the image, copies the app to `/Applications` and
 runs three scenarios: `demo` (`--demo`: window, paint, the five navigation chords, a pointer click, `Cmd+Q`), `upgrade` (a
@@ -263,7 +276,7 @@ deletes the Dockering profile and kills running copies, so it refuses to run out
 **Known state of the published macOS builds.** On Apple silicon the published `.app` carries a linker signature that does
 not cover its resources, so Gatekeeper calls a quarantined download "damaged" with no *Open Anyway*; the Intel build is
 unsigned and gets the ordinary prompt
-([finding F9](plan/features/linux-install-smoke-test.md#10-macos-rel-078-rel-079), seen on macOS 15 and 26 in the smoke test's own runs). Until packaging is fixed, `bundle_seal` is
+(seen on macOS 15 and 26 in the smoke test's own runs). Until packaging is fixed, `bundle_seal` is
 reported as `INFO`, and the macOS advice under [Unsigned installation](#unsigned-installation) does not hold for Apple silicon.
 
 **When it fails.** As for Linux: a published build is not edited, deleted or re-uploaded; read the failing check and its
@@ -293,7 +306,7 @@ then ran in parallel; exact-commit CI was green before publication. No published
 
 Available verification currently covers automated installer tests and binary/archive inspection.
 Real GUI, physical macOS/Linux launch, and WSL/WSLC walkthroughs remain unchecked in the
-[release checklist](plan/release-checklist.md).
+[release checklist](release-checklist.md).
 
 ## First-release setup
 
@@ -316,8 +329,7 @@ For the historical first-release configuration the unsigned manifest is informat
 the app has no updater. The updater is independent of OS signing (REL-083, implemented in `release.yml`): with
 `UPDATER=all` every target builds with `--features updater`, the manifest is signed (`dockering-update.json.minisig`)
 even for an OS-unsigned release, and `assemble` fails unless the six per-target evidence files agree
-(REL-084). `UPDATER` is unset today, and the updater's behaviour in the app (AppImage install, retained offer,
-title-bar button) is still planned ([plan](plan/features/linux-appimage-updates.md)).
+(REL-084). `UPDATER` is `all` since v0.5.0, with an unsigned manifest until the update keys exist (UPD-003).
 Public GitHub
 builds generate provenance attestations independently of code signing. macOS packaging retries
 the observed busy DMG eject failure at most three times, with cleanup restricted to its own image. Packages bundle the
@@ -333,7 +345,7 @@ the published `v0.1.0` release.
 1. Commit the prepared changes, open a PR, and merge after CI passes. Set the `0.1.0`
    changelog date to the actual release date before merging. Register the PR with the thread.
 2. Confirm CI on the exact release commit is green for all six targets. Follow
-   [the release checklist](plan/release-checklist.md).
+   [the release checklist](release-checklist.md).
 3. Create and push the annotated tag on the approved `main` commit:
 
    ```sh

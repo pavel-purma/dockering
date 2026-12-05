@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run one leg of the Linux smoke test: pull a distro image, then install and launch the package inside it.
-# Plan: docs/plan/features/linux-install-smoke-test.md (REL-070..077). Used by linux-smoke.yml and by developers.
+# Linux smoke test (REL-070..077; docs/release.md). Used by linux-smoke.yml and by developers.
 #   leg.sh <slug> <deb|tar> <pkg-dir> <out-dir> <version> <image> [<image>...]
 # pkg-dir holds the packages and packages.sha256 (fetch.sh writes them); out-dir collects the evidence.
 # Each image is a fallback for the one before it: the first that pulls is used.

@@ -611,11 +611,11 @@ fn spec_files(files: &[String]) -> Vec<&String> {
         .collect()
 }
 
-/// Slugs of the feature plans a commit touched; the index is not a plan.
+/// Slugs of the feature plans (`docs/plan/<slug>.md`) a commit touched; the index is not a plan.
 fn plan_slugs(files: &[String]) -> Vec<&str> {
     files
         .iter()
-        .filter_map(|f| f.strip_prefix("docs/plan/features/")?.strip_suffix(".md"))
+        .filter_map(|f| f.strip_prefix("docs/plan/")?.strip_suffix(".md"))
         .filter(|slug| !slug.contains('/') && *slug != "README")
         .collect()
 }
@@ -1150,11 +1150,11 @@ mod tests {
     fn rel_019_spec_files_exclude_the_spec_changelog() {
         let files: Vec<String> = [
             "docs/spec/CHANGELOG.md",
-            "docs/spec/features/distribution.md",
+            "docs/spec/distribution.md",
             "docs/spec/README.md",
-            "docs/plan/features/x.md",
+            "docs/plan/x.md",
             "crates/dockering/src/main.rs",
-            "docs/spec/features/CHANGELOG.md",
+            "docs/spec/old/CHANGELOG.md",
         ]
         .map(str::to_owned)
         .to_vec();
@@ -1162,9 +1162,9 @@ mod tests {
         assert_eq!(
             kept,
             [
-                "docs/spec/features/distribution.md",
+                "docs/spec/distribution.md",
                 "docs/spec/README.md",
-                "docs/spec/features/CHANGELOG.md"
+                "docs/spec/old/CHANGELOG.md"
             ]
         );
         assert!(spec_files(&["docs/spec/CHANGELOG.md".to_owned()]).is_empty());
@@ -1173,14 +1173,14 @@ mod tests {
     #[test]
     fn rel_019_plan_slugs_skip_the_index() {
         let files: Vec<String> = [
-            "docs/plan/features/README.md",
-            "docs/plan/features/status-bar-engine-label.md",
-            "docs/plan/features/windows-distribution/icon.png",
-            "docs/plan/features/windows-distribution/notes.md",
-            "docs/plan/release-checklist.md",
-            "docs/plan/adr/0006-x.md",
-            "docs/spec/features/engines.md",
-            "docs/plan/features/wslc-integration-repair.md",
+            "docs/plan/README.md",
+            "docs/plan/status-bar-engine-label.md",
+            "docs/plan/windows-distribution/icon.png",
+            "docs/plan/windows-distribution/notes.md",
+            "docs/release-checklist.md",
+            "docs/release.md",
+            "docs/spec/engines.md",
+            "docs/plan/wslc-integration-repair.md",
         ]
         .map(str::to_owned)
         .to_vec();

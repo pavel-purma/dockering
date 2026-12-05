@@ -29,7 +29,7 @@ for Windows, macOS, and Linux on x64 and ARM64. Downloads are unsigned.
 
 Check downloads against [SHA256SUMS](https://github.com/pavel-purma/dockering/releases/download/v0.5.0/SHA256SUMS).
 See [all releases](https://github.com/pavel-purma/dockering/releases) and the
-[verification record](docs/plan/release-checklist.md#evidence-for-v050).
+[verification record](docs/release-checklist.md#evidence-for-v050).
 Public GitHub release builds generate build-provenance attestations: `gh attestation verify <file> -R pavel-purma/dockering`.
 
 > Downloads are unsigned. Windows may show SmartScreen prompts; macOS builds
@@ -98,7 +98,7 @@ release, an automated test installs the x86_64 packages on Ubuntu, Fedora, and A
 
 ## Updates
 
-From 0.5.0 Dockering has an [updater](docs/plan/features/linux-appimage-updates.md) that works the same
+From 0.5.0 Dockering has an [updater](docs/spec/distribution.md#7-in-app-updates-upd-001017) that works the same
 on Windows, macOS and Linux and needs no OS code signing: once a day it checks the latest release's
 manifest, shows one notification per version and a button in the title bar, and Settings shows the offer.
 On Windows (installer) and on a Linux AppImage in a writable place, **Restart to update** installs it; on

@@ -1,8 +1,7 @@
 # Feature: Images
 
-- **Status:** implemented (2026-10-04, including IMG-005 WSLC repair; cross-OS release validation remains open in the plan)
+- **Status:** implemented (2026-10-04, including IMG-005 WSLC repair)
 - **Requirement prefix:** IMG
-- **Plan:** baseline built in milestone M6; WSLC Run repair: [wslc-integration-repair](../../plan/features/wslc-integration-repair.md) (done; completion evidence/release gates)
 
 ## Requirements
 
@@ -36,7 +35,7 @@ Four states: `img_000_four_states`.
 
 ### IMG-005 repair verification (2026-10-04)
 
-Actual passing tests: `eng_126_strict_preferences_and_eng_128_run_exception`, `eng_130_img_005_cli_lost_run_id_not_fabricated`, `img_005_run_exited_detail_cdt_030_040`, `img_005_run_501_and_unknown_outcome_do_not_resubmit_restore_focus`, `img_005_raw_run_id_requires_one_full_id`. Maintained `eng_127_128_normal_user_hello_world_acceptance` separately passed all four Run paths (default Auto, explicit Auto, explicit CLI, independent pinned raw CLI); both typed inspect/log paths verified Exited/0 `/hello` and Hello from Docker. Four own containers removed; image retained. Windows UI suite 243 passed. See [plan](../../plan/features/wslc-integration-repair.md) for full IDs, provenance and release limits.
+Actual passing tests: `eng_126_strict_preferences_and_eng_128_run_exception`, `eng_130_img_005_cli_lost_run_id_not_fabricated`, `img_005_run_exited_detail_cdt_030_040`, `img_005_run_501_and_unknown_outcome_do_not_resubmit_restore_focus`, `img_005_raw_run_id_requires_one_full_id`. Maintained `eng_127_128_normal_user_hello_world_acceptance` separately passed all four Run paths (default Auto, explicit Auto, explicit CLI, independent pinned raw CLI); both typed inspect/log paths verified Exited/0 `/hello` and Hello from Docker. Four own containers removed; image retained. Windows UI suite 243 passed.
 
 ## Known gaps (v1)
 

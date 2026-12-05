@@ -1,4 +1,4 @@
-# Release on tag v* (REL-010…013, REL-030…034, UPD-002/003; docs/spec/features/distribution.md).
+# Release on tag v* (REL-010…013, REL-030…034, UPD-002/003; docs/spec/distribution.md).
 #
 # The tag is normally pushed by the `/release` skill (REL-018) once the release PR has merged; a
 # maintainer can also push it by hand (docs/release.md). This workflow builds, signs, attests, and
