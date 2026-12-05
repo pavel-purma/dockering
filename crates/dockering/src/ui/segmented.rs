@@ -1,18 +1,19 @@
 //! The app's segmented control (SHL-025): detail tabs, inner tab bars (Stats window, terminal
 //! sessions and shell) and list filters all use it, so a selection reads the same everywhere.
 //!
-//! Custom element on the unstyled GPUI Kit base `Tabs`/`Tab` (tab-list semantics, pointer
-//! activation): the styled `TabBar` paints its selection with the window background, which
+//! Custom element on the unstyled GPUI Kit base `Tab` (tab semantics, pointer activation)
+//! in a plain tab-list container: the styled `TabBar` paints its selection with the window background, which
 //! can't be themed apart from it. Light mode inverts the selected segment (dark pill, light
 //! text); dark mode lifts it to a lighter pill. The pill slides between segments.
 //!
-//! Keyboard focus stays with the caller's wrapper: one Tab stop, arrows move (KBD-040).
+//! Keyboard focus stays with the caller's wrapper: one Tab stop, arrows move (KBD-040). The
+//! base `Tabs` root is not used because it makes a tab its own roving Tab stop.
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use gpui_kit::base::{Tab, Tabs, Transition, spring, transition};
+use gpui_kit::base::{Tab, Transition, spring, transition};
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex};
 use gpui_kit::prelude::*;
 use gpui_kit::{
@@ -300,7 +301,9 @@ impl RenderOnce for Segmented {
             })
             .collect();
 
-        Tabs::new(id)
+        div()
+            .id(id)
+            .role(gpui_kit::Role::TabList)
             .relative()
             .flex()
             .items_center()

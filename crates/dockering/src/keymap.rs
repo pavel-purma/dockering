@@ -1167,14 +1167,8 @@ pub fn install(cx: &mut App) {
             .map(std::rc::Rc::new);
         let physical = is_position_key(last_key(&keys));
         // Logical binding (US layout, or the layout produces this key directly).
-        if let Ok(b) = KeyBinding::load(
-            &keys,
-            (spec.action)(),
-            predicate.clone(),
-            false,
-            None,
-            cx.keyboard_mapper().as_ref(),
-        ) {
+        if let Ok(b) = KeyBinding::load(&keys, (spec.action)(), predicate.clone(), false, None, cx)
+        {
             out.push(b);
         } else {
             tracing::warn!(keys, "invalid default key binding");
@@ -1182,14 +1176,7 @@ pub fn install(cx: &mut App) {
         // Physical-position twin (KBD-085). Identical on US layouts; GPUI deduplicates by
         // precedence, so the duplicate is harmless.
         if physical
-            && let Ok(b) = KeyBinding::load(
-                &keys,
-                (spec.action)(),
-                predicate,
-                true,
-                None,
-                cx.keyboard_mapper().as_ref(),
-            )
+            && let Ok(b) = KeyBinding::load(&keys, (spec.action)(), predicate, true, None, cx)
         {
             out.push(b);
         }
@@ -1424,13 +1411,23 @@ mod tests {
         }
     }
 
+    fn gpui_os(os: Os) -> gpui_kit::OperatingSystem {
+        if os.is_mac() {
+            gpui_kit::OperatingSystem::Mac
+        } else if os == Os::WINDOWS {
+            gpui_kit::OperatingSystem::Windows
+        } else {
+            gpui_kit::OperatingSystem::Linux
+        }
+    }
+
     #[test]
     fn keymap_bindings_parse() {
         for os in [Os::WINDOWS, Os::MACOS, Os::LINUX] {
             for b in bindings_for(os) {
                 let k = resolve_keys(b.keys, os);
                 for stroke in k.split_whitespace() {
-                    gpui_kit::Keystroke::parse(stroke)
+                    gpui_kit::Keystroke::parse_with_os(stroke, gpui_os(os))
                         .unwrap_or_else(|e| panic!("bad binding {k}: {e}"));
                 }
             }
