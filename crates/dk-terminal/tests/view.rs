@@ -385,16 +385,17 @@ fn select(
 
 #[gpui_kit::test]
 fn trm_002_mouse_reporting_and_wheel(cx: &mut TestAppContext) {
-    use gpui_kit::{Modifiers, ScrollDelta, ScrollWheelEvent, TouchPhase};
+    use gpui_kit::{Modifiers, ScrollDelta, ScrollEvent, TouchPhase};
     let mut h = open(cx);
     let wheel = |cx: &mut TestAppContext, h: &Harness, lines: f32| {
         cx.update_window(h.window, |_, window, cx| {
             window.dispatch_event(
-                gpui_kit::PlatformInput::ScrollWheel(ScrollWheelEvent {
+                gpui_kit::PlatformInput::Scroll(ScrollEvent {
                     position: gpui_kit::point(px(20.), px(20.)),
                     delta: ScrollDelta::Lines(gpui_kit::point(0., lines)),
                     modifiers: Modifiers::default(),
                     touch_phase: TouchPhase::Moved,
+                    ..Default::default()
                 }),
                 cx,
             );

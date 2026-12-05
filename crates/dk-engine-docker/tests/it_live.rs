@@ -371,7 +371,7 @@ async fn it_img_net_and_disk_usage() {
     assert!(nets.iter().any(|n| n.name == "bridge" && n.is_builtin()));
     let bridge = e.inspect_network("bridge").await.unwrap();
     assert_eq!(bridge.summary.name, "bridge");
-    // DISK_USAGE needs API ≥ 1.52 (bollard 0.21 drops the older `/system/df` shape).
+    // DISK_USAGE needs API ≥ 1.52 (bollard 0.22 drops the older `/system/df` shape).
     if e.capabilities().contains(Capabilities::DISK_USAGE) {
         let du = e.disk_usage().await.unwrap();
         assert!(du.images_size > 0);

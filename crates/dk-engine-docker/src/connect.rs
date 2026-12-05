@@ -202,7 +202,8 @@ mod tests {
             })
         );
         assert_eq!(parse_api_version("x"), None);
-        let n = negotiate_versions(parse_api_version("1.56").unwrap(), None).unwrap();
+        // A daemon newer than the client max is driven at the client max.
+        let n = negotiate_versions(parse_api_version("1.99").unwrap(), None).unwrap();
         assert_eq!(n.api, client_max());
         let n = negotiate_versions(parse_api_version("1.43").unwrap(), None).unwrap();
         assert_eq!(version_string(&n.api), "1.43");

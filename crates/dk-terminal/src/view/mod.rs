@@ -27,7 +27,7 @@ use gpui_kit::component::{ActiveTheme, Theme};
 use gpui_kit::{
     App, Bounds, ClipboardItem, Context, EntityInputHandler, EventEmitter, FocusHandle, Focusable,
     InteractiveElement, IntoElement, KeystrokeEvent, MouseButton, MouseDownEvent, MouseMoveEvent,
-    MouseUpEvent, ParentElement, Pixels, Point, Render, ScrollWheelEvent, SharedString, Styled,
+    MouseUpEvent, ParentElement, Pixels, Point, Render, ScrollEvent, SharedString, Styled,
     Subscription, Task, UTF16Selection, Window, div, prelude::FluentBuilder, px,
 };
 
@@ -575,7 +575,7 @@ impl TerminalView {
         }
     }
 
-    pub(crate) fn scroll_wheel(&mut self, event: &ScrollWheelEvent, cx: &mut Context<Self>) {
+    pub(crate) fn scroll_wheel(&mut self, event: &ScrollEvent, cx: &mut Context<Self>) {
         let line_height = self.geometry.line_height;
         let delta = event.delta.pixel_delta(line_height).y / line_height;
         self.scroll_remainder += delta;

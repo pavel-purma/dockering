@@ -292,22 +292,22 @@ fn ctrl_byte(base: char, typed: Option<&str>) -> Option<u8> {
 mod tests {
     use super::*;
 
-    fn ks(s: &str) -> Keystroke {
+    fn ks(s: &'static str) -> Keystroke {
         Keystroke::parse(s).expect("valid keystroke")
     }
 
     /// A keystroke as a platform would report it, with the typed character.
-    fn typed(s: &str, ch: &str) -> Keystroke {
+    fn typed(s: &'static str, ch: &str) -> Keystroke {
         let mut k = ks(s);
         k.key_char = Some(ch.to_string());
         k
     }
 
-    fn other(s: &str) -> KeyAction {
+    fn other(s: &'static str) -> KeyAction {
         encode_for(&ks(s), KeyModes::default(), KeyPlatform::Other)
     }
 
-    fn mac(s: &str) -> KeyAction {
+    fn mac(s: &'static str) -> KeyAction {
         encode_for(&ks(s), KeyModes::default(), KeyPlatform::MacOs)
     }
 
