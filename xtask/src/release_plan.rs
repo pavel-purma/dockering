@@ -1178,7 +1178,7 @@ mod tests {
             "docs/plan/windows-distribution/icon.png",
             "docs/plan/windows-distribution/notes.md",
             "docs/release-checklist.md",
-            "docs/spikes/2026-10-x.md",
+            "docs/release.md",
             "docs/spec/engines.md",
             "docs/plan/wslc-integration-repair.md",
         ]
