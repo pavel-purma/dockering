@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One macOS scenario of the smoke test (REL-078 and REL-079): the published .dmg, installed, started, driven, screenshotted, quit.
-# Plan: docs/plan/features/linux-install-smoke-test.md
+# Docs: docs/release.md (macOS smoke test)
 #   run.sh <demo|upgrade|quarantine> [label]
 # env:  EXPECTED_VERSION  required, for example 0.2.0
 #       PKG_DIR           directory holding Dockering-<arch>.dmg (default pkg)
@@ -27,7 +27,7 @@ esac
 SCENARIO=$1
 LABEL="${2:-}"
 : "${EXPECTED_VERSION:?set EXPECTED_VERSION}"
-# no launch of the app under test checks for updates (REL-085, plan §3 decision 14): with the updater built in (UPDATER=all)
+# no launch of the app under test checks for updates (REL-085): with the updater built in (UPDATER=all)
 # a real-mode launch would fetch GitHub 30 s in, which is noise in the upgrade scenario and unrelated to what this test proves
 export DOCKERING_DISABLE_UPDATES=1
 PKG_DIR="${PKG_DIR:-pkg}"
@@ -250,7 +250,7 @@ end run
 EOS
 ax_dump() { tmo 60 osascript "$AX_SCRIPT" "$1" 2>/dev/null; }
 # page_ok <pid> <page>: prints a short reason and returns 0 when the sidebar row of <page> is selected. Only that is asserted: the
-# roles of the controls on each page were not observed on a Mac yet, so they go to ax-<page>.txt for the next review (plan §10).
+# roles of the controls on each page were not observed on a Mac yet, so they go to ax-<page>.txt for the next review.
 page_ok() {
   local pid=$1 page=$2 dump
   dump=$(ax_dump "$pid")

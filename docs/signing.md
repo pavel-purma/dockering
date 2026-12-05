@@ -1,7 +1,7 @@
 # Code signing
 
 What Dockering's downloads are signed with, what is prepared for signing them later, and what to
-do when that changes. Requirements: [REL-030…032, REL-034, UPD-003](spec/features/distribution.md#3-code-signing-rel-030034).
+do when that changes. Requirements: [REL-030…032, REL-034, UPD-003](spec/distribution.md#3-code-signing-rel-030034).
 Running a release: [release.md](release.md) or the `/release` skill.
 
 ## Status
@@ -101,7 +101,7 @@ channel (ADR-0007, 2026-11-16): no `.minisig`, trust is HTTPS to the project's r
 1. run `cargo xtask gen-update-keys <temporary directory outside the repo>` (it writes `current.key`, `next.key` and the `.pub` files, and prints only the public keys; the secret files are created with mode 0600 on Unix, and the command refuses to overwrite an existing key);
 2. set the secret straight from the file, so the key never appears in a command line or a chat: `gh secret set UPDATE_SIGNING_KEY --env release < <dir>/current.key`;
 3. store `next.key` offline in a password manager (it is the rotation key: if both private keys are lost, installed copies can't update themselves again), then delete the temporary directory;
-4. give the agent the two **public** key lines (`current` first); it puts them into `keys.rs` in a reviewed PR titled `chore(update): add the update manifest public keys [UPD-003]`. Updater inclusion is decided by `UPDATER=none|all` ([plan](plan/features/linux-appimage-updates.md), REL-083), not by OS signing, and the manifest signature is mandatory even for OS-unsigned binaries.
+4. give the agent the two **public** key lines (`current` first); it puts them into `keys.rs` in a reviewed PR titled `chore(update): add the update manifest public keys [UPD-003]`. Updater inclusion is decided by `UPDATER=none|all` (REL-083), not by OS signing, and the manifest signature is mandatory even for OS-unsigned binaries.
 
 ### Phase 5: rehearsal (agent + you)
 

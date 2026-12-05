@@ -1,5 +1,5 @@
 //! `cargo xtask update-e2e-fixture`: the files the Linux update end-to-end test serves
-//! (REL-085; plan `linux-appimage-updates` §6.5 "Fixture and server").
+//! (REL-085).
 //!
 //! It runs on the host and only **writes files**: no server, no process, no network. Into `--out`
 //! it writes

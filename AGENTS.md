@@ -8,8 +8,7 @@ or TCP, to Docker inside WSL distros, and to WSL containers (WSLC).
 
 1. `docs/spec/README.md`: the spec index and conventions (requirement IDs, statuses).
 2. The spec files relevant to your task, especially `docs/spec/10-architecture.md` (threading rules) and `docs/spec/21-engine-api-contract.md` (the `Engine` trait and DTOs).
-3. `docs/plan/README.md`, if present: milestones, and which agent owns what.
-4. The feature plan in `docs/plan/features/` if one exists for your task.
+3. The feature plan in `docs/plan/` if one exists for your task (`docs/plan/README.md` lists them).
 
 **The spec is the source of truth.** If the code you're about to write disagrees with the spec, stop.
 Either follow the spec, or update the spec first through the `feature-planning` skill and say so.
@@ -20,13 +19,13 @@ Either follow the spec, or update the spec first through the `feature-planning` 
 - **Store task handles.** `gpui::Task`s live on the entity that owns them. Use `.detach()` only for fire-and-forget actions that report through a notification.
 - **Guard stale results** with a revision or request id before applying async results.
 - **Layering** (ADR-0001): `dk-core` has no tokio, bollard, or GPUI. Only `dockering` and `dk-terminal` use GPUI Kit. The UI never names tokio types.
-- **Keyboard shortcuts** (`docs/spec/features/keyboard.md`): almost every action is reachable by a shortcut. Every command is a GPUI `Action` with a binding in `keymap.rs` or a command-palette entry, and restores focus correctly. No focus rings or accent focus borders (KBD-003).
+- **Keyboard shortcuts** (`docs/spec/keyboard.md`): almost every action is reachable by a shortcut. Every command is a GPUI `Action` with a binding in `keymap.rs` or a command-palette entry, and restores focus correctly. No focus rings or accent focus borders (KBD-003).
 - **GPUI Kit first.** Use GPUI Kit components and theme tokens. Write custom elements only when no component exists, and note it in the PR.
 - **Capability gating.** Any op that isn't universal is checked against `Capabilities` in the UI. Never branch UI behaviour on `EngineKind` (ENG-030). New runtimes plug in as an `EngineFactory` crate (spec 21 §0/§8). Apple `container` is reserved but deferred (ADR-0005).
 - **No shell interpolation.** Child processes get argv vectors. Validate ids and names (NFR-022).
 - **No secrets in logs** (NFR-020).
 - Platform-specific code uses `#[cfg(...)]` inside crates. Every crate compiles on every OS.
-- **WSLC COM** (ADR-0003): the internal `IWSLC*` ABI may change with any WSL release. Only call vtables from a verified ABI module selected by version + self-check. Otherwise fall back to the CLI transport. `unsafe` stays inside `dk-engine-wslc/src/com/`. The WSL version used to pick the ABI module comes from `wslservice.exe` (no COM), and `CoInitializeSecurity` + `WSAStartup` run in `main()` before GPUI (spec 10 §7, spike report `docs/plan/spikes/2026-10-feasibility.md`).
+- **WSLC COM** (ADR-0003): the internal `IWSLC*` ABI may change with any WSL release. Only call vtables from a verified ABI module selected by version + self-check. Otherwise fall back to the CLI transport. `unsafe` stays inside `dk-engine-wslc/src/com/`. The WSL version used to pick the ABI module comes from `wslservice.exe` (no COM), and `CoInitializeSecurity` + `WSAStartup` run in `main()` before GPUI (spec 10 §7).
 
 ## Commands
 

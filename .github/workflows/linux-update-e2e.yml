@@ -1,4 +1,4 @@
-# Linux update end-to-end test (REL-085, REL-086). Plan: docs/plan/features/linux-appimage-updates.md §6.5.
+# Linux update end-to-end test (REL-085, REL-086).
 # Two AppImages are built from this tree (the OLD one with the `update-e2e` test seam and the version 0.0.1, the NEW one exactly
 # like a release), then scripts/linux-update/run.sh installs the old one like a user would, in a clean Ubuntu container as an
 # unprivileged user, and drives scenarios S1-S4 through a loopback server and the accessibility tree. The AppImages are artifacts

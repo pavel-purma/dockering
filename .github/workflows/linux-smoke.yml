@@ -1,5 +1,5 @@
 # Install-and-launch smoke test of the published Linux packages, or of a draft before it is published (REL-070…077, REL-079).
-# Plan: docs/plan/features/linux-install-smoke-test.md. The logic lives in scripts/linux-smoke/.
+# Docs: docs/release.md (Linux smoke test). The logic lives in scripts/linux-smoke/.
 name: Linux smoke
 run-name: Linux smoke (${{ github.event.release.tag_name || (inputs.run && format('draft, run {0}', inputs.run)) || inputs.tag || 'latest release' }})
 

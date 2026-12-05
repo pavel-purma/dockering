@@ -1,4 +1,4 @@
-//! In-app updates (UPD-001…017, spec `features/distribution.md` §7): the hub-side coordinator.
+//! In-app updates (UPD-001…017, spec `distribution.md` §7): the hub-side coordinator.
 //! It checks the latest GitHub Release on a schedule, keeps the retained offer (UPD-017),
 //! downloads and verifies the payload of installs that can update themselves, and applies it on
 //! request.

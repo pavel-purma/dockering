@@ -1,4 +1,4 @@
-//! View tests (spec 60, keyboard plan §8): real `HubHandle` + `FakeFactory`, full `AppShell`
+//! View tests (spec 60): real `HubHandle` + `FakeFactory`, full `AppShell`
 //! in a headless window. Each test names the requirement it covers.
 
 use std::collections::HashSet;

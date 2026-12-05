@@ -15,7 +15,7 @@ registry. What these tests prove, and nothing more:
 
 Everything Windows-specific stays unverified (spike W1): Mark-of-the-Web, SmartScreen, Defender,
 UAC, the share-locked start, what `Start-Process` and Inno really do, a window after /RELAUNCH.
-Those are manual items in docs/plan/release-checklist.md.
+Those are manual items in docs/release-checklist.md.
 
 Run with `cd scripts/tests && python3 -B -m unittest test_installer_smoke_update`.
 """
@@ -41,8 +41,8 @@ SMOKE = ROOT / "scripts/installer-smoke.ps1"
 CI = ROOT / ".github/workflows/ci.yml"
 RELEASE = ROOT / ".github/workflows/release.yml"
 APPLY = ROOT / "crates/dk-update/src/apply/mod.rs"
-SPEC = ROOT / "docs/spec/features/distribution.md"
-CHECKLIST = ROOT / "docs/plan/release-checklist.md"
+SPEC = ROOT / "docs/spec/distribution.md"
+CHECKLIST = ROOT / "docs/release-checklist.md"
 PWSH = shutil.which("pwsh")
 UNIX = os.name != "nt"
 LINUX = sys.platform.startswith("linux")

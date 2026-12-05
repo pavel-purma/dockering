@@ -1,8 +1,7 @@
 # Feature: Settings
 
-- **Status:** implemented (2026-10-02; SET-020 implemented 2026-10-11); shared cross-platform updater Settings/retained offer revision **planned** (2026-10-18, SET-090, UPD-009/017; draft [plan](../../plan/features/linux-appimage-updates.md))
+- **Status:** implemented (2026-10-02; SET-020 implemented 2026-10-11); *Settings › Updates* and the retained offer (SET-090, UPD-009/017) shipped in v0.5.0
 - **Requirement prefix:** SET
-- **Plan:** no per-feature plan; built in milestone M9 of the [v1 plan](../../plan/README.md)
 
 Settings is a full page (route `Settings { section }`, so deep links and back/forward work). The
 section nav is the **app sidebar in Settings mode** (SET-080): the page draws no column of its own; its

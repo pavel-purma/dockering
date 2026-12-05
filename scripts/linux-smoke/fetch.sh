@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download the Linux or macOS packages of a release, or of a release run that has not been published yet, and verify them
 # (REL-071): exactly the expected SHA256SUMS entries, matching checksums, and build provenance pinned to release.yml.
-# Plan: docs/plan/features/linux-install-smoke-test.md
+# Docs: docs/release.md (Linux smoke test)
 #   fetch.sh <tag|latest> <dest>             the published release
 #   fetch.sh run:<run-id> <dest>             the `release-review-*` bundle of a Release workflow run (before publication)
 # env:  GITHUB_REPOSITORY  owner/name (required)

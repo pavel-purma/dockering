@@ -2,7 +2,6 @@
 
 - **Status:** implemented (2026-10-02)
 - **Requirement prefix:** NET
-- **Plan:** no per-feature plan; built in milestone M6 of the [v1 plan](../../plan/README.md)
 
 ## Requirements
 

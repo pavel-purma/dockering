@@ -20,8 +20,8 @@
 # state between releases). "Differs" can't hold then, so that one assertion is skipped with a visible SKIP line and all others
 # still run. Without the switch (a version bump) equal versions fail.
 #
-# NOT verified by this leg (spike W1, docs/plan/features/linux-appimage-updates.md §6.6; the manual items are in
-# docs/plan/release-checklist.md; nothing here is a Windows result until a run on Windows says so):
+# NOT verified by this leg (spike W1, REL-087; the manual items are in
+# docs/release-checklist.md; nothing here is a Windows result until a run on Windows says so):
 #   - Mark-of-the-Web and SmartScreen: both installers are files from the build and `gh release download`, not written by the app;
 #   - Defender and Smart App Control: whether they block an unsigned app starting an unsigned installer;
 #   - the UAC prompt and its 'Unknown publisher' text, and the all-users relaunch through Explorer (this leg is per user);
@@ -129,7 +129,7 @@ function Get-ReportedVersion([string] $Exe) {
 # The update leg proper. Reads the script-level $Setup (the NEW installer), $Version, $dir, $key, $shortcut, $silent and
 # $UpdaterArgs, like the default legs do. Every failure goes through Fail (::error:: and exit 1).
 function Invoke-UpdateLeg([string] $Old, [string] $OldSums, [bool] $SameVersionOk) {
-    # A relaunched app would look for updates after 30 s; nothing here wants that (plan decision 14). Best effort: that the
+    # A relaunched app would look for updates after 30 s; nothing here wants that (REL-085). Best effort: that the
     # installer hands its environment on to the relaunched process is not verified.
     $env:DOCKERING_DISABLE_UPDATES = '1'
     $exe = Join-Path $dir 'dockering.exe'

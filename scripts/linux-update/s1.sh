@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenarios S1-S4 of the Linux update end-to-end test (REL-085; plan linux-appimage-updates §6.5), one scenario and one leg.
+# Scenarios S1-S4 of the Linux update end-to-end test (REL-085), one scenario and one leg.
 # Runs INSIDE the container, as the unprivileged user, started by entry.sh; selftest.sh runs it on the host against stubs.
 #   s1.sh      (the file keeps the name of the scenario it started as; E2E_SCENARIO picks the scenario)
 # env (set by entry.sh or selftest.sh, never by a person):

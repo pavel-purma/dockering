@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the two AppImages of the Linux update end-to-end test (REL-085, REL-086; plan linux-appimage-updates §6.5).
+# Build the two AppImages of the Linux update end-to-end test (REL-085, REL-086).
 #
 #   build-appimages.sh <out-dir> [--source current|worktree] [--arch x86_64|aarch64]
 #
@@ -38,9 +38,9 @@
 # APPIMAGE_EXTRACT_AND_RUN=1 so that it works without FUSE. A cold build takes 10-20 minutes and several GB below the
 # target directory: do not point it at a small tmpfs such as /tmp.
 #
-# THREE WAYS to get the two AppImages for scripts/linux-update (plan §6.5), because an AppImage needs at least the glibc of
+# THREE WAYS to get the two AppImages for scripts/linux-update, because an AppImage needs at least the glibc of
 # the machine that built it, and a locally built one may therefore fail in an Ubuntu 24.04 container with GLIBC_x.y errors
-# (plan §3 decision 14):
+# (REL-085):
 #   1. The CI artifact (no local build): the AppImages of a `linux-update-e2e.yml` run, built on the Ubuntu 24.04 runner:
 #        gh run download <run-id> --repo pavel-purma/dockering --name <artifact> --dir <out-dir>
 #   2. A build INSIDE an Ubuntu 24.04 container (what `scripts/linux-update/run.sh --build` does): run this script in

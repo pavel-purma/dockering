@@ -3,8 +3,7 @@
 The root filesystems behind **Set up Docker in WSL** (REL-088, REL-089, ENG-152, ENG-164). Dockering downloads one of
 them after the user agrees, checks its SHA-256 against a constant compiled into the app, and imports it as the WSL
 distro `dockering-engine`. This page is for the maintainer who builds and publishes them; the feature is specified in
-[windows-engine-start](spec/features/windows-engine-start.md) and planned in
-[the plan](plan/features/windows-engine-start.md).
+[windows-engine-start](spec/windows-engine-start.md).
 
 ## What is in each image
 

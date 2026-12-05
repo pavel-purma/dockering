@@ -1,8 +1,7 @@
 # Feature: Container detail
 
-- **Status:** implemented (2026-10-04, including WSLC inspect parity CDT-030/040; cross-OS release validation remains open in the plan); keyboard viewing of the tabs (CDT-082/083) planned 2026-10-10
+- **Status:** implemented (2026-10-04, including WSLC inspect parity CDT-030/040; keyboard viewing of the tabs CDT-082/083 2026-10-10)
 - **Requirement prefix:** CDT
-- **Plan:** baseline built in milestone M3; WSLC inspect repair: [wslc-integration-repair](../../plan/features/wslc-integration-repair.md) (done; completion evidence/release gates); keyboard viewing: [keyboard-flow-polish](../../plan/features/keyboard-flow-polish.md) (draft)
 
 ## Layout
 
@@ -35,7 +34,7 @@
 | CDT-080 | When the container is removed while open: banner (SHL), all tabs read-only, and actions disabled. |
 | CDT-081 | Tabs keep their state while switching between tabs on the same container: log scroll position, terminal session, stats buffer. Leaving the container detail tears them down, except terminals (see TRM-008). |
 | CDT-082 | Keyboard: tab switching, header actions, breadcrumb, links, and copying values per [keyboard.md](keyboard.md) KBD-040…044. Overview, Mounts, and Network are each one focusable rows panel (↑/↓ cursor, `Enter` follows a link, `Space` reveals a masked value, `Mod+C` copies). From the tab bar, `↓` enters the tab's content, `PgUp` / `PgDn` scroll it, `Esc` comes back, and `Backspace` goes back (KBD-095…098, CDT-083; planned 2026-10-10). |
-| CDT-083 | **Keyboard viewing of the tabs** *(planned 2026-10-10)*. With focus on the tab bar, `↓` focuses the active tab's content and `PgUp` / `PgDn` scroll it by one viewport page: Overview, Mounts, Network → the rows panel (cursor on the first row); Logs → the log lines (scrolling up pauses follow, LOG-003); Terminal → the active terminal, whose scrollback `PgUp` / `PgDn` scroll without sending anything to the shell; Stats → the time-window selector, and the charts column scrolls; Inspect → the read-only editor. `Esc`, `↑` on the first row, or `Mod+Shift+F6` returns to the tab bar (the terminal keeps `Esc` for the shell). A removed container (CDT-080) or a degraded engine keeps these keys working. |
+| CDT-083 | **Keyboard viewing of the tabs** *(implemented 2026-10-10)*. With focus on the tab bar, `↓` focuses the active tab's content and `PgUp` / `PgDn` scroll it by one viewport page: Overview, Mounts, Network → the rows panel (cursor on the first row); Logs → the log lines (scrolling up pauses follow, LOG-003); Terminal → the active terminal, whose scrollback `PgUp` / `PgDn` scroll without sending anything to the shell; Stats → the time-window selector, and the charts column scrolls; Inspect → the read-only editor. `Esc`, `↑` on the first row, or `Mod+Shift+F6` returns to the tab bar (the terminal keeps `Esc` for the shell). A removed container (CDT-080) or a degraded engine keeps these keys working. |
 
 ## Verification (2026-10-02)
 
@@ -58,4 +57,4 @@ Loading and error states: `cdt_states_loading_and_error_with_retry`.
 ## WSLC repair verification / limits (2026-10-04)
 
 - Both delegates use shared `inspect::container_details`; typed normalization copies the original JSON and restores untouched `raw`. Passing tests: `eng_133_ports_and_cdt_040_original_raw`, `eng_133_recorded_com_cli_inspect_raw_deep_equality`, `eng_133_cdt_030_040_published_ports_both_delegate_paths`, `img_005_run_exited_detail_cdt_030_040`, plus existing Network/Inspect view tests.
-- Expanded live harness passed both typed inspect/log paths for four hello-world containers, Exited/0 `/hello`, original COM raw deep equality. Published-port coverage is synthetic/recorded fixture and fake-delegate evidence (IPv4/IPv6, TCP/UDP, exposed-only, absent NetworkSettings); live hello-world has empty ports. No live published-port Run is claimed. See [plan completion/release gates](../../plan/features/wslc-integration-repair.md); cross-OS validation remains open.
+- Expanded live harness passed both typed inspect/log paths for four hello-world containers, Exited/0 `/hello`, original COM raw deep equality. Published-port coverage is synthetic/recorded fixture and fake-delegate evidence (IPv4/IPv6, TCP/UDP, exposed-only, absent NetworkSettings); live hello-world has empty ports. No live published-port Run is claimed.

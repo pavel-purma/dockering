@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static release server of the Linux update end-to-end test (REL-085; plan linux-appimage-updates §6.5).
+"""Static release server of the Linux update end-to-end test (REL-085).
 
     python3 serve.py --root DIR --port N [--log FILE] [--control FILE]
 

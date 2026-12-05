@@ -2,11 +2,11 @@
 
 Use the exact release commit. Record run URLs and tested platforms; leave unavailable manual
 checks unchecked. Each release has its own section, newest first. The `/release` skill copies the
-[template](../../.agents/skills/release/checklist-template.md) for the next release; ticks only what it verified.
+[template](../.agents/skills/release/checklist-template.md) for the next release; ticks only what it verified.
 
 ## Engine picker in the sidebar and status bar (not executed)
 
-[Spec](../spec/features/engines.md), [plan](features/engine-picker-sidebar.md), ENG-100/101/108/165/166, KBD-005/021. Unchecked until a person runs them on each OS with real engines.
+[Spec](spec/engines.md), ENG-100/101/108/165/166, KBD-005/021. Unchecked until a person runs them on each OS with real engines.
 
 - [ ] The title bar shows no engine. The sidebar footer card names the active engine with its icon and dot, and the status bar shows only its details (no name, no state dot, also while connecting or failed, and its height doesn't change when the details arrive), in light and dark themes; with the sidebar collapsed (`Mod+B`) the footer is the ⇅ button with the dot and the status bar starts with the engine's icon, name and state label. The status bar never shows a coloured dot.
 - [ ] A click on the sidebar card, on the collapsed button and on the status bar's engine section each opens the switcher; so do `Mod+K`, the sidebar cursor (`End`, `Enter`) and `F6` to the status bar then `Enter`. `Esc` or a backdrop click closes it and focus returns to where it was.
@@ -15,7 +15,7 @@ checks unchecked. Each release has its own section, newest first. The `/release`
 
 ## Windows engine start and setup (not executed)
 
-[Spec](../spec/features/windows-engine-start.md), [plan](features/windows-engine-start.md), ENG-142…164 / REL-088, REL-089. Unchecked until a person runs them on the named machine.
+[Spec](spec/windows-engine-start.md), ENG-142…164 / REL-088, REL-089. Unchecked until a person runs them on the named machine.
 
 - [ ] Docker Desktop **stopped** → open Dockering → the first-run page lists *Docker Desktop isn't running* → *Start Docker Desktop* → it connects without another click. Record: the Docker Desktop version, the time to connect, and whether the Docker Desktop window opened. Not observed in the spike.
 - [ ] Docker Desktop in Resource Saver / paused: no start is offered and the engine connects on first use; record the `docker desktop status` text for stopped, starting, paused and Resource Saver (spike W-1.5) and whether both pipes are absent when stopped.
@@ -30,7 +30,7 @@ checks unchecked. Each release has its own section, newest first. The `/release`
 
 ## Planned updater gates (not executed)
 
-Draft [plan](features/linux-appimage-updates.md), REL-083…087 / UPD-013…017.
+[Spec](spec/distribution.md), REL-083…087 / UPD-013…017.
 These unchecked gates do not alter any historical release result below.
 
 - [x] Approve the revised plan and ADR-0007 (shared updater, installs without OS signing, macOS *Download* only): approved 2026-10-19.
@@ -50,7 +50,7 @@ These unchecked gates do not alter any historical release result below.
 - [ ] Windows, **spike W1, manual** (REL-087 a): the maintainer on a real Windows 10/11 machine, with a throwaway per-user
   profile or VM for the all-users rows. Record per row: pass or fail, Windows build and architecture, the commit, the installer's
   artifact name and SHA-256, and a screenshot for UAC and SmartScreen. A Linux run, a mock or a CI runner completes none of
-  them. Nothing below is checked, and the plan's expectations stay expectations until it is:
+  them. Nothing below is checked, and the expected behaviour stays unverified until it is:
   - [ ] **Mark-of-the-Web / SmartScreen:** an installer written by the app's own HTTP client has no `Zone.Identifier` stream
     (`Get-Item -Stream * <installer>` lists only `:$DATA`), and SmartScreen does not intervene when the app starts it. Compare
     with the same installer saved from a browser.

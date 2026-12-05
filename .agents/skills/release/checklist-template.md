@@ -1,6 +1,6 @@
 # Release checklist section (template)
 
-This file describes the current behaviour only. Copy this into `docs/plan/release-checklist.md` above the previous release's section. Replace the
+This file describes the current behaviour only. Copy this into `docs/release-checklist.md` above the previous release's section. Replace the
 `<…>` placeholders and tick **only** what was verified in this run. Leave manual checks that were
 not performed unchecked. Record variables by value, never secrets. If the release replaced a
 withdrawn build, add a paragraph after the intro that says what failed and why the checks missed it.

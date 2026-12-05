@@ -1,4 +1,4 @@
-//! Release metadata (spec `features/distribution.md`):
+//! Release metadata (spec `distribution.md`):
 //! - `update-manifest`: `dockering-update.json` from the built assets (UPD-002)
 //! - `sign-manifest`: minisign signature `<file>.minisig` (UPD-003)
 //! - `verify-manifest`: that signature against the public keys compiled into the app (UPD-003)

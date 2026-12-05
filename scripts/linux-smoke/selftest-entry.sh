@@ -3,7 +3,7 @@
 # One fresh container installs the .deb like a leg does, then runs run.sh against deliberately broken inputs. Each control
 # names the checks that must FAIL; any other FAIL, a missing FAIL or a zero exit status is a failed control. A harness
 # that cannot fail would pass every release, including the withdrawn 0.2.0 build (finding F3).
-# Plan: docs/plan/features/linux-install-smoke-test.md. Started by selftest.sh through leg.sh (SMOKE_ENTRY=selftest-entry.sh).
+# Linux smoke test (docs/release.md). Started by selftest.sh through leg.sh (SMOKE_ENTRY=selftest-entry.sh).
 #   selftest-entry.sh deb
 # env:  EXPECTED_VERSION     required, for example 0.2.0
 #       PKG_DIR              read-only mount holding the three packages (default /pkg)
@@ -23,7 +23,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 [ "$ID" = ubuntu ] || { echo "selftest-entry.sh: needs an Ubuntu image, not $ID"; exit 2; }
 # the published 0.2.0 .deb declares plain libc6, so a missing glibc floor is INFO unless a control says otherwise
 export LEG=selftest SMOKE_LIBC_FLOOR=warn LANG=C.UTF-8 DEBIAN_FRONTEND=noninteractive
-# no launch of the app in this container checks for updates (REL-085, plan §3 decision 14), the real .deb included
+# no launch of the app in this container checks for updates (REL-085), the real .deb included
 export DOCKERING_DISABLE_UPDATES=1
 DEB="$PKG_DIR/Dockering-$(uname -m).deb"
 t0=$(date +%s)

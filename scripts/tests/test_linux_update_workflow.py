@@ -1,5 +1,5 @@
 """REL-085, REL-086: `linux-update-e2e.yml` is read as text (no YAML parser, so the test runs on every runner) and checked
-against the rules of the plan (docs/plan/features/linux-appimage-updates.md §6.5): read-only token, no secret, no environment,
+against the rules of REL-085: read-only token, no secret, no environment,
 not a required check, a paths filter, a weekly run and a manual one, a build identical to the release's, run.sh as the one
 entry point, and no AppImage uploaded as an artifact.
 

@@ -1,6 +1,6 @@
 # Spike report: Windows engine start and setup (W-1 … W-4)
 
-- **Date:** 2026-10-21. **Plan:** [windows-engine-start](../features/windows-engine-start.md) task 0. **Spec:** [windows-engine-start](../../spec/features/windows-engine-start.md), [20 §2.1/§4](../../spec/20-engine-backends.md).
+- **Date:** 2026-10-21. **Spec:** [windows-engine-start](../spec/windows-engine-start.md), [20 §2.1/§4](../spec/20-engine-backends.md).
 - **Machine:** Windows 11 Pro 10.0.26300, WSL 3.0.3.0 (kernel 6.18.54.1-1), Docker Desktop 4.95.0 **running** (server 29.8.2, API 1.56), distros `Ubuntu-22.04` (default, systemd, Desktop-integrated) and `docker-desktop`.
 - **Safety record:** Docker Desktop was never stopped, restarted or modified (`docker desktop status` was `running` again at the very end). On `Ubuntu-22.04` only read-only commands ran (`cat`, `ls`, `command -v`, `id` as root, and the candidate probe script as the default user). All disposable distros were named `dockering-spike-<alpine|ubuntu>-<n>`, imported under `%TEMP%\dockering-spike\`, and unregistered. Cleanup evidence is in "Cleanup confirmation" at the end.
 - **Legend:** *observed* = measured here; *documented* = from a public source (cited); *inferred* = deduced (flagged); *not observed* = needs a manual check.
@@ -494,7 +494,7 @@ Image contents beyond the packages: `/etc/wsl.conf` (as in §W-3.3), `/etc/wsl-d
 
 ## Spec impact (exact corrections for the parent to apply)
 
-### `docs/spec/features/windows-engine-start.md`
+### `docs/spec/windows-engine-start.md`
 
 1. **ENG-143:** keep the HKLM→HKCU lookup; add "HKLM verified; HKCU documented only; `InstallLocation` has no trailing backslash".
 2. **ENG-144:** `docker.exe` path confirmed. Replace the fallback trigger "if the `desktop` plugin isn't there" by "if the `docker desktop` invocation fails with `unknown command` (exit 1)"; add: the plugin lives in `%ProgramFiles%\Docker\cli-plugins\`, not under `resources\bin`; `start` on a running Desktop prints `Docker Desktop is already running` and exits 0.

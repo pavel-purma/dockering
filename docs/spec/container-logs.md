@@ -2,7 +2,6 @@
 
 - **Status:** implemented (2026-10-02)
 - **Requirement prefix:** LOG
-- **Plan:** no per-feature plan; built in milestone M3 of the [v1 plan](../../plan/README.md)
 
 ## Requirements
 
@@ -14,7 +13,7 @@
 | LOG-004 | Toolbar: search (highlights matches, ↑/↓ navigate), *Timestamps* toggle, *Wrap lines* toggle, *Clear view* (client-side only), *Copy all*, *Save to file…* (native save dialog; the write runs on the hub runtime). |
 | LOG-005 | The buffer is capped at 50,000 lines in memory (ring buffer; configurable, SET-030). Dropped head lines are indicated. |
 | LOG-006 | When the container stops, the stream ends and a footer shows "Container exited (code N)". A `start`/`restart`/`unpause` event resumes following automatically with `since=<last ts>`. Because `since` has one-second granularity on Docker, lines at or before the last line already shown are dropped as duplicates. Without a known timestamp, the resume takes a fresh tail (LOG-001). |
-| LOG-007 | Batching per [10 §3.3](../10-architecture.md#33-the-ui--hub-bridge-contract): flush every 50 ms or 500 lines. ANSI parsing happens in `background_spawn`, one parser per stream, so escapes split across chunks survive. |
+| LOG-007 | Batching per [10 §3.3](10-architecture.md#33-the-ui--hub-bridge-contract): flush every 50 ms or 500 lines. ANSI parsing happens in `background_spawn`, one parser per stream, so escapes split across chunks survive. |
 | LOG-008 | Containers with `tty=true` produce a raw stream without stdout/stderr multiplexing. The engine maps it to `LogStream::Console`. |
 | LOG-009 | Keyboard: search, follow, toggles, and save per [keyboard.md](keyboard.md) KBD-050…053. |
 

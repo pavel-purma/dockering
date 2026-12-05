@@ -1,8 +1,7 @@
 # winget package `Dockering.Dockering`
 
 This folder holds the winget manifest template for Dockering (REL-040) and the steps to submit it
-to [`microsoft/winget-pkgs`](https://github.com/microsoft/winget-pkgs) (REL-041). The plan is in
-[`docs/plan/features/windows-distribution.md` §A3](../../docs/plan/features/windows-distribution.md#a3-winget).
+to [`microsoft/winget-pkgs`](https://github.com/microsoft/winget-pkgs) (REL-041).
 
 ```
 manifests/

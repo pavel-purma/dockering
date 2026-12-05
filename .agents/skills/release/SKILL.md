@@ -5,7 +5,7 @@ description: Cut a Dockering release end to end. Writes the changelogs from the 
 
 # Release
 
-One command runs the whole release flow of spec `docs/spec/features/distribution.md`
+One command runs the whole release flow of spec `docs/spec/distribution.md`
 (REL-010…019, REL-030…034, REL-083, REL-084). The runbook for humans is `docs/release.md`; signing is
 `docs/signing.md`. Supporting files, relative to this directory:
 [changelog.md](changelog.md) · [signing.md](signing.md) · [checklist-template.md](checklist-template.md).
@@ -178,7 +178,7 @@ How to read the results: `docs/release.md`, "Linux smoke test", "macOS smoke tes
 
 ### 12. Record
 
-A docs PR `chore/record-vX.Y.Z`, titled `docs(release): record vX.Y.Z [REL-010, REL-018]`: the README download text and links, the `docs/release.md` table row, the new `docs/plan/release-checklist.md` section from [checklist-template.md](checklist-template.md) (ticked only for what ran, including the draft gate of step 10 and the `Linux smoke` and `macOS smoke` runs of step 11: link, result, screenshots reviewed; after a resume, find the runs with `gh run list --workflow linux-smoke.yml` and `--workflow macos-smoke.yml`), the `CHANGELOG.md` heading date if the UTC publication date differs, and spec status lines that name the latest release or the signing state. Wait for green checks, merge, then `git worktree remove target/release-wt` and delete the local branches. Finish with a short report: version, links (PR, run, release, the draft-gate and published smoke runs for both platforms), evidence, what is still manual.
+A docs PR `chore/record-vX.Y.Z`, titled `docs(release): record vX.Y.Z [REL-010, REL-018]`: the README download text and links, the `docs/release.md` table row, the new `docs/release-checklist.md` section from [checklist-template.md](checklist-template.md) (ticked only for what ran, including the draft gate of step 10 and the `Linux smoke` and `macOS smoke` runs of step 11: link, result, screenshots reviewed; after a resume, find the runs with `gh run list --workflow linux-smoke.yml` and `--workflow macos-smoke.yml`), the `CHANGELOG.md` heading date if the UTC publication date differs, and spec status lines that name the latest release or the signing state. Wait for green checks, merge, then `git worktree remove target/release-wt` and delete the local branches. Finish with a short report: version, links (PR, run, release, the draft-gate and published smoke runs for both platforms), evidence, what is still manual.
 
 ### Auto
 

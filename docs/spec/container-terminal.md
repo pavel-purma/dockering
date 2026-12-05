@@ -2,7 +2,6 @@
 
 - **Status:** implemented (2026-10-02)
 - **Requirement prefix:** TRM
-- **Plan:** no per-feature plan; built in milestone M4 of the [v1 plan](../../plan/README.md) (spike S-1)
 
 ## Requirements
 
@@ -11,7 +10,7 @@
 | TRM-001 | The Terminal tab of a **running** container opens an interactive shell inside the container (`exec`, TTY). When the container isn't running, the tab shows "Start the container to open a terminal" with a *Start* button. Without `EXEC_TTY`, the tab says the engine doesn't support terminals. |
 | TRM-002 | The terminal is an embedded emulator (`dk-terminal`: `alacritty_terminal` grid + custom GPUI element). It supports 256-colour and truecolour, bold/italic/underline, cursor shapes, alternate screen (vim, htop), mouse reporting, bracketed paste, and scrollback of 10,000 lines (configurable, SET-040). |
 | TRM-003 | Keyboard: all keys are forwarded through the keystroke interceptor (see *Implementation notes*), including Ctrl-combos, arrows, Home/End, and function keys. Copy: `Ctrl+Shift+C` on Windows and Linux, `Cmd+C` on macOS, plus the selection's context menu. Paste: `Ctrl+Shift+V` / `Cmd+V`. |
-| TRM-004 | The shell is auto-detected (bash, falling back to sh, per [21 §5](../21-engine-api-contract.md#5-terminal-session-contract)). A dropdown offers auto, sh, bash, zsh, ash, or a custom command. The user field is optional. The default comes from Settings (SET-040). |
+| TRM-004 | The shell is auto-detected (bash, falling back to sh, per [21 §5](21-engine-api-contract.md#5-terminal-session-contract)). A dropdown offers auto, sh, bash, zsh, ash, or a custom command. The user field is optional. The default comes from Settings (SET-040). |
 | TRM-005 | Resizing the view resizes the PTY (debounced 50 ms) when the engine has `EXEC_RESIZE`. |
 | TRM-006 | When the process exits, the terminal shows "[process exited with code N] — press Enter to reconnect". |
 | TRM-007 | Multiple terminal sessions per container are allowed, as sub-tabs inside the Terminal tab ("+" button). |
@@ -50,5 +49,5 @@
 ## Known gaps (v1)
 
 - TRM-009 is unavailable for WSL distro and WSLC engines (see TRM-009).
-- TRM-010 has been measured on a debug build only. A release-build measurement is in the [release checklist](../../plan/release-checklist.md).
+- TRM-010 has been measured on a debug build only. A release-build measurement is in the [release checklist](../release-checklist.md).
 - The 10-minute TRM-008 idle timeout isn't covered by a test that waits out the timer. The tests cover survival and the engine-switch and removal closes.
