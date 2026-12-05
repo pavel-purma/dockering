@@ -67,7 +67,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RUST_TOOLCHAIN: "1.99"
+  RUST_TOOLCHAIN: "1.100"
   PACKAGER_VERSION: "0.11.8"
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"

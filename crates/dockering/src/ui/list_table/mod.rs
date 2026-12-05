@@ -486,7 +486,7 @@ impl<D: ListDelegate> TableDelegate for Adapter<D> {
                 // modified click only moves the cursor.
                 this.child(anchor.element()).on_click(move |e, window, cx| {
                     let m = e.modifiers();
-                    if e.click_count() != 1 || m.secondary() || m.shift || m.alt {
+                    if e.click_count() != 1 || m.secondary(cx) || m.shift || m.alt {
                         return;
                     }
                     let open = OnRow {
@@ -794,12 +794,24 @@ impl<D: ListDelegate> ListTable<D> {
             || self.find_input.focus_handle(cx).is_focused(window)
     }
 
-    /// Model cursor → GPUI Kit row selection (scrolls into view).
+    /// Model cursor → GPUI Kit row selection, scrolled into view (`set_selected_row` no
+    /// longer scrolls, so this mirrors its old Bottom-going-down / Top-going-up rule).
     fn sync_cursor(&mut self, cx: &mut Context<Self>) {
         self.table.update(cx, |t, cx| {
             let ix = t.delegate().model.cursor_ix();
             match ix {
-                Some(ix) if t.selected_row() != Some(ix) => t.set_selected_row(ix, cx),
+                Some(ix) if t.selected_row() != Some(ix) => {
+                    let down = t.selected_row().is_none_or(|prev| ix > prev);
+                    t.set_selected_row(ix, cx);
+                    t.vertical_scroll_handle.scroll_to_item(
+                        ix,
+                        if down {
+                            gpui_kit::ScrollStrategy::Bottom
+                        } else {
+                            gpui_kit::ScrollStrategy::Top
+                        },
+                    );
+                }
                 None if t.selected_row().is_some() => t.clear_selection(cx),
                 _ => {}
             }

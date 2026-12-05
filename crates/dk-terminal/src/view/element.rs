@@ -19,10 +19,9 @@ use alacritty_terminal::vte::ansi::{Color, CursorShape, NamedColor};
 use gpui_kit::{
     App, Bounds, CursorStyle, DispatchPhase, Element, ElementId, ElementInputHandler, Entity,
     FocusHandle, Font, FontFeatures, FontStyle, FontWeight, GlobalElementId, Hitbox,
-    HitboxBehavior, Hsla, InspectorElementId, IntoElement, LayoutId, Length, MouseDownEvent,
-    MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollWheelEvent, ShapedLine, SharedString, Size,
-    StrikethroughStyle, Style, TextAlign, TextRun, UnderlineStyle, Window, fill, outline, point,
-    px, size,
+    HitboxBehavior, Hsla, InspectorElementId, LayoutId, Length, MouseDownEvent, MouseMoveEvent,
+    MouseUpEvent, Pixels, Point, ScrollEvent, ShapedLine, SharedString, Size, StrikethroughStyle,
+    Style, TextAlign, TextRun, UnderlineStyle, Window, fill, outline, point, px, size,
 };
 
 use super::TerminalView;
@@ -434,14 +433,6 @@ impl TerminalElement {
     }
 }
 
-impl IntoElement for TerminalElement {
-    type Element = Self;
-
-    fn into_element(self) -> Self::Element {
-        self
-    }
-}
-
 impl Element for TerminalElement {
     type RequestLayoutState = ();
     type PrepaintState = Frame;
@@ -606,7 +597,7 @@ fn register_mouse_listeners(view: &Entity<TerminalView>, hitbox: &Hitbox, window
         }
     });
     let (v, hb) = (view.clone(), hitbox.clone());
-    window.on_mouse_event(move |event: &ScrollWheelEvent, phase, window, cx| {
+    window.on_mouse_event(move |event: &ScrollEvent, phase, window, cx| {
         if phase == DispatchPhase::Bubble && hb.should_handle_scroll(window) {
             v.update(cx, |view, cx| view.scroll_wheel(event, cx));
             cx.stop_propagation();

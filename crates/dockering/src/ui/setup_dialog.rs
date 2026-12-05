@@ -12,7 +12,7 @@ use gpui_kit::component::WindowExt;
 use gpui_kit::component::alert::Alert;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::progress::Progress;
-use gpui_kit::component::radio::{Radio, RadioGroup};
+use gpui_kit::component::radio::Radio;
 use gpui_kit::component::spinner::Spinner;
 use gpui_kit::component::{ActiveTheme, Disableable, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::*;
@@ -321,10 +321,16 @@ impl SetupDialog {
         let muted = t.muted_foreground;
         let mut out: Vec<gpui_kit::AnyElement> = Vec::new();
         if !self.offer.choices.is_empty() {
-            let radios = self.offer.choices.iter().map(|c| {
+            // Plain radios, not GPUI Kit's `RadioGroup`: that group makes one radio a Tab stop
+            // of its own (ARIA roving focus), but here the surrounding container owns focus,
+            // the arrows and Space (ENG-162), so the radios stay out of the Tab order.
+            let selected = self.selected;
+            let radios = self.offer.choices.iter().enumerate().map(|(ix, c)| {
                 Radio::new(SharedString::from(c.id.clone()))
                     .label(c.label.clone())
+                    .checked(selected == Some(ix))
                     .tab_stop(false)
+                    .on_click(cx.listener(move |this, _: &bool, _, cx| this.select(ix, cx)))
                     .child(
                         div()
                             .text_sm()
@@ -332,9 +338,10 @@ impl SetupDialog {
                             .child(c.description.clone()),
                     )
             });
-            let group = RadioGroup::new("setup-choices")
-                .selected_index(self.selected)
-                .on_click(cx.listener(|this, ix: &usize, _, cx| this.select(*ix, cx)))
+            let group = v_flex()
+                .id("setup-choices")
+                .role(gpui_kit::Role::RadioGroup)
+                .gap_3()
                 .children(radios);
             out.push(
                 v_flex()

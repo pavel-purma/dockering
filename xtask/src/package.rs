@@ -230,7 +230,7 @@ fn package(opts: &Options) -> anyhow::Result<()> {
             .arg(&out_dir)
             .args(["--target", &opts.triple])
             .args(["--formats", &packager_formats.join(",")]);
-        run_packager(&mut cmd, os)?;
+        run_packager(&mut cmd, os, &out_dir)?;
         rename_packager_outputs(&out_dir, &opts.triple, &meta.version)?;
     }
 
@@ -258,14 +258,74 @@ fn ensure_packager() -> anyhow::Result<()> {
 /// its temporary disk image (`hdiutil: couldn't eject "disk4" - Resource busy`; seen on the Intel
 /// runner). The script retries the eject for ~6 s only, and cargo-packager 0.11.8 pins that
 /// script version. So when a failed run left the volume mounted, force-detach it and build again.
-/// Any other failure is returned as is: a signing or notarisation error leaves no volume
-/// mounted, so it is never repeated.
-fn run_packager(cmd: &mut Command, os: TargetOs) -> anyhow::Result<()> {
+/// On Linux a failed AppImage build whose `AppRun` had too narrow a mode is fixed and built again
+/// (see [`fix_apprun_mode`]). Any other failure is returned as is: a signing or notarisation error
+/// leaves no volume mounted, so it is never repeated.
+fn run_packager(cmd: &mut Command, os: TargetOs, out_dir: &Path) -> anyhow::Result<()> {
+    if os == TargetOs::Linux {
+        fix_apprun_mode(&packager_tools_dir(out_dir), out_dir);
+    }
     retry(
         DMG_ATTEMPTS,
         || run_cmd(cmd),
-        || os == TargetOs::MacOs && detach_dmg_volume(),
+        || match os {
+            TargetOs::MacOs => detach_dmg_volume(),
+            TargetOs::Linux => fix_apprun_mode(&packager_tools_dir(out_dir), out_dir),
+            TargetOs::Windows => false,
+        },
     )
+}
+
+/// cargo-packager's tool cache: `dirs::cache_dir()/.cargo-packager`, else the out dir.
+fn packager_tools_dir(out_dir: &Path) -> PathBuf {
+    let cache = std::env::var_os("XDG_CACHE_HOME")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")));
+    cache
+        .unwrap_or_else(|| out_dir.to_path_buf())
+        .join(".cargo-packager")
+}
+
+/// cargo-packager 0.11.8 saves the `AppRun-<arch>` it downloads with mode 0764 (0744 after the
+/// umask) and copies it into the AppDir. appimagetool (continuous build, Nov 2026) refuses an
+/// `AppRun` that others can't execute. cargo-packager downloads it only when it is missing, so
+/// make the cached copy 0755 and drop the stale AppImage staging dir: copying over the old
+/// `AppRun` there would keep its old mode. `true` if anything was changed, so another run is
+/// worth it.
+fn fix_apprun_mode(tools_dir: &Path, out_dir: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let Ok(entries) = fs::read_dir(tools_dir.join("AppImage")) else {
+            return false;
+        };
+        let mut fixed = false;
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if !entry.file_name().to_string_lossy().starts_with("AppRun-") {
+                continue;
+            }
+            let Ok(meta) = fs::metadata(&path) else {
+                continue;
+            };
+            if meta.permissions().mode() & 0o055 != 0o055
+                && fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).is_ok()
+            {
+                eprintln!("xtask: made {} 0755 for appimagetool", path.display());
+                fixed = true;
+            }
+        }
+        if fixed {
+            let _ = fs::remove_dir_all(out_dir.join(".cargo-packager").join("appimage"));
+        }
+        fixed
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = (tools_dir, out_dir);
+        false
+    }
 }
 
 /// Runs `run`. While it fails and `recover` says another run is worth it, runs it again, up to
@@ -596,6 +656,39 @@ fn find_iscc() -> anyhow::Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn rel_012_apprun_made_world_executable_and_stale_appdir_dropped() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("xtask-apprun-{}", std::process::id()));
+        let tools = root.join("tools");
+        let out = root.join("out");
+        let apprun = tools.join("AppImage").join("AppRun-x86_64");
+        let stale = out
+            .join(".cargo-packager")
+            .join("appimage")
+            .join("dockering.AppDir");
+        fs::create_dir_all(apprun.parent().unwrap()).unwrap();
+        fs::create_dir_all(&stale).unwrap();
+        fs::write(&apprun, b"elf").unwrap();
+        fs::set_permissions(&apprun, fs::Permissions::from_mode(0o744)).unwrap();
+
+        assert!(fix_apprun_mode(&tools, &out), "a 0744 AppRun is fixed");
+        assert_eq!(
+            fs::metadata(&apprun).unwrap().permissions().mode() & 0o777,
+            0o755
+        );
+        assert!(
+            !stale.exists(),
+            "the stale AppDir would keep the old AppRun mode"
+        );
+        assert!(
+            !fix_apprun_mode(&tools, &out),
+            "nothing left to fix: no retry"
+        );
+        fs::remove_dir_all(&root).unwrap();
+    }
 
     #[test]
     fn rel_012_stable_asset_names_per_target() {

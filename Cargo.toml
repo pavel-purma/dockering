@@ -6,7 +6,7 @@ default-members = ["crates/*"]
 [workspace.package]
 version = "0.5.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 license = "MIT"
 repository = "https://github.com/pavel-purma/dockering"
 publish = false
@@ -31,10 +31,10 @@ hex = "0.4"
 tempfile = "3"
 
 # UI (only dockering + dk-terminal, ADR-0001)
-gpui-kit = { version = "=0.8.0" }
+gpui-kit = { version = "=0.12.0" }
 
 # engine I/O (only dk-hub + engine crates)
-bollard = { version = "0.21.1", features = ["ssl", "pipe", "http"] }
+bollard = { version = "0.22.0", features = ["ssl", "pipe", "http"] }
 tokio = { version = "1.50", features = ["rt-multi-thread", "process", "net", "io-util", "time", "sync", "macros"] }
 tokio-util = { version = "0.7.18", features = ["rt"] }
 
@@ -58,8 +58,8 @@ libc = "0.2"
 rand = "0.10"
 alacritty_terminal = "0.26.0"
 portable-pty = "0.9.0"
-windows = "0.62.2"
-windows-sys = "0.61"
+windows = "0.101.0"
+windows-sys = "0.101"
 
 # dev
 proptest = "1.10"

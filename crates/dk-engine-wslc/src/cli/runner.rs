@@ -107,16 +107,24 @@ impl Runner {
     }
     #[cfg(test)]
     pub(crate) fn fixture() -> Self {
-        let exe = std::env::current_exe()
-            .expect("test exe")
-            .parent()
-            .expect("deps")
-            .parent()
-            .expect("debug")
-            .join(if cfg!(windows) {
-                "fake-wslc.exe"
-            } else {
-                "fake-wslc"
+        let name = if cfg!(windows) {
+            "fake-wslc.exe"
+        } else {
+            "fake-wslc"
+        };
+        // The bin is in `target/<profile>`. The unit-test binary is in `target/<profile>/deps`,
+        // or `target/<profile>/build/<pkg>/<hash>/deps` with Cargo's newer build-dir layout.
+        let test_exe = std::env::current_exe().expect("test exe");
+        let exe = test_exe
+            .ancestors()
+            .skip(1)
+            .map(|dir| dir.join(name))
+            .find(|p| p.is_file())
+            .unwrap_or_else(|| {
+                panic!(
+                    "{name} not found above {}; build it first (`cargo build -p dk-engine-wslc --bins`)",
+                    test_exe.display()
+                )
             });
         let mut runner = Self::new(exe, Some("repair-session".into()));
         runner.fixtures =

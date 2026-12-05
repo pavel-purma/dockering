@@ -72,8 +72,8 @@ greyed out as *unsupported* with the reason. They're never silently dropped.
 
 ## 3. Docker Engine API backend (`dk-engine-docker`)
 
-- Built on `bollard` 0.21 (`Docker::connect_with_unix`, `connect_with_named_pipe`, `connect_with_http`, `connect_with_ssl`).
-- **API version negotiation**: call `/version` after connecting. Use `min(server.ApiVersion, CLIENT_MAX)` (`CLIENT_MAX` = 1.53 with bollard 0.21) and require `>= 1.41` (Docker 20.10). Older engines show as *unsupported version*.
+- Built on `bollard` 0.22 (`Docker::connect_with_unix`, `connect_with_named_pipe`, `connect_with_http`, `connect_with_ssl`).
+- **API version negotiation**: call `/version` after connecting. Use `min(server.ApiVersion, CLIENT_MAX)` (`CLIENT_MAX` = 1.57 with bollard 0.22, which sends the negotiated version as the `/v1.xx` path prefix) and require `>= 1.41` (Docker 20.10). Older engines show as *unsupported version*.
 - **Timeouts**: request/response calls get 30 s. Streams (events, logs, stats, exec attach) have no timeout but are cancellable.
 - **Health**: `GET /_ping` every 10 s while connected, and immediately after a stream error.
 - Podman's Docker-compatible socket is best-effort: the same backend, with capabilities trimmed by version probing.

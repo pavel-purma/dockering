@@ -119,7 +119,6 @@ pub(crate) fn map_err(e: BollardError, ctx: &ErrCtx, nf: NotFoundCtx<'_>) -> Eng
         | BollardError::CertParseError { .. }
         | BollardError::CertMultipleKeys { .. }
         | BollardError::NoNativeCertsError { .. }
-        | BollardError::LoadNativeCertsErrors { .. }
         | BollardError::NoHomePathError => EngineError::Unreachable {
             reason: e.to_string(),
             hint: Some(HINT_TLS.to_owned()),
