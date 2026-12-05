@@ -409,7 +409,14 @@ async fn record_fixtures() {
     write(
         "images",
         "inspect_alpine",
-        to_value(&d.inspect_image(IMAGE).await.unwrap()),
+        to_value(
+            &d.inspect_image(
+                IMAGE,
+                None::<bollard::query_parameters::InspectImageOptions>,
+            )
+            .await
+            .unwrap(),
+        ),
     );
     write(
         "images",

@@ -157,7 +157,7 @@ fn u32_field(v: &Value, key: &str) -> Option<u32> {
         .and_then(|n| u32::try_from(n).ok())
 }
 
-/// First API version whose `/system/df` shape bollard 0.21 can decode. Its
+/// First API version whose `/system/df` shape bollard 0.22 can decode. Its
 /// `SystemDataUsageResponse` only has the ≥ 1.52 `*Usage` objects; older daemons send
 /// `LayersSize`/`Images`/… which it silently drops (spec 21 §6).
 const DISK_USAGE_MIN_API: ClientVersion = ClientVersion {

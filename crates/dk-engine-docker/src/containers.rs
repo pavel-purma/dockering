@@ -163,13 +163,16 @@ impl DockerEngine {
         validate_id_or_name(id)?;
         let d = &self.docker;
         let res = match &action {
-            ContainerAction::Start => d.start_container(id, None::<StartContainerOptions>).await,
+            ContainerAction::Start => d
+                .start_container(id, None::<StartContainerOptions>)
+                .await
+                .map(drop),
             ContainerAction::Stop { timeout_s } => {
                 let mut b = StopContainerOptionsBuilder::new();
                 if let Some(t) = timeout_s {
                     b = b.t(clamp_i32(i64::from(*t)));
                 }
-                d.stop_container(id, Some(b.build())).await
+                d.stop_container(id, Some(b.build())).await.map(drop)
             }
             ContainerAction::Restart { timeout_s } => {
                 let mut b = RestartContainerOptionsBuilder::new();

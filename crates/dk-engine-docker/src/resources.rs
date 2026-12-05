@@ -248,7 +248,7 @@ impl DockerEngine {
         validate_image_ref(id)?;
         let i = self
             .docker
-            .inspect_image(id)
+            .inspect_image(id, None::<bollard::query_parameters::InspectImageOptions>)
             .await
             .map_err(|e| self.err_nf(e, ResourceKind::Image, id))?;
         docker_json::image_details(&Self::to_value(&i)?)
