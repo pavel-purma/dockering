@@ -514,9 +514,9 @@ fn is_eof(e: &windows::core::Error) -> bool {
         || c == ERROR_BROKEN_PIPE.to_hresult()
         || c == ERROR_NO_DATA.to_hresult()
         // WSAECONNRESET / WSAESHUTDOWN / WSAEDISCON surfaced through ReadFile on a socket.
-        || c == windows::core::HRESULT::from_win32(10054)
-        || c == windows::core::HRESULT::from_win32(10058)
-        || c == windows::core::HRESULT::from_win32(10101)
+        || c == windows::Win32::Foundation::WIN32_ERROR(10054).to_hresult()
+        || c == windows::Win32::Foundation::WIN32_ERROR(10058).to_hresult()
+        || c == windows::Win32::Foundation::WIN32_ERROR(10101).to_hresult()
 }
 
 /// Owned thread handle for interrupting a registered synchronous ConPTY writer.
