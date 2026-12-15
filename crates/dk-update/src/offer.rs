@@ -536,7 +536,8 @@ mod tests {
     }
 
     fn keypair() -> minisign::KeyPair {
-        minisign::KeyPair::generate_unencrypted_keypair().expect("keypair")
+        minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+            .expect("keypair")
     }
 
     /// Signs like `crates/dk-hub/src/updates_tests.rs::signed_manifest`.

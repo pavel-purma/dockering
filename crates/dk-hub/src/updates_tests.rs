@@ -396,7 +396,8 @@ impl Fixture {
     pub(crate) fn with_payload(kind: InstallKind, payload: impl FnOnce(&Path) -> Vec<u8>) -> Self {
         let dir = tempfile::tempdir().expect("tempdir");
         let file = payload(dir.path());
-        let kp = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+        let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+            .expect("keypair");
         let (json, sig) = signed_manifest_for(&kp, "0.0.1", &file, &platform_key(), "inno");
         Self {
             source: Arc::new(GatedSource {
@@ -975,7 +976,8 @@ mod seam {
 
     #[tokio::test]
     async fn upd_005_e2e_seam_applies_injected_env() {
-        let kp = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+        let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+            .expect("keypair");
         let (manifest, signature) = signed_manifest(&kp, "0.2.0", b"installer bytes");
         let server = LoopbackServer::start(vec![
             (

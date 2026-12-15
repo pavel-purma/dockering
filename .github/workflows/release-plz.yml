@@ -53,13 +53,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           token: ${{ steps.app.outputs.token }}
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-12-14
         if: env.RELEASE_BOT_APP_ID != ''
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       - name: release-plz release-pr
         if: env.RELEASE_BOT_APP_ID != ''
-        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
         with:
           command: release-pr
         env:
@@ -87,13 +87,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           token: ${{ steps.app.outputs.token }}
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-12-14
         if: env.RELEASE_BOT_APP_ID != ''
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       - name: release-plz release
         if: env.RELEASE_BOT_APP_ID != ''
-        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
         with:
           command: release
         env:

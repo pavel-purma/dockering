@@ -206,7 +206,7 @@ fn write_fixture(opts: &Options, pub_date: &str) -> anyhow::Result<Fixture> {
     )?;
     let sha256 = sha256_of_manifest_entry(&manifest, &platform)?;
 
-    let kp = minisign::KeyPair::generate_unencrypted_keypair()
+    let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
         .map_err(|e| anyhow::anyhow!("key generation failed: {e}"))?;
     let signature = sign_bytes(&kp.sk, manifest.as_bytes())?;
     let public_text = kp
@@ -439,7 +439,9 @@ mod tests {
             verifying_key(&data, &signature, std::slice::from_ref(&public)).unwrap(),
             0
         );
-        let stranger = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let stranger =
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap();
         assert!(verifying_key(&data, &signature, &[stranger.pk.to_base64()]).is_err());
         let mut tampered = data.clone();
         tampered.extend_from_slice(b" ");

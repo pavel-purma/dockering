@@ -275,7 +275,8 @@ impl Rig {
         std::fs::create_dir_all(dir.path().join("out")).expect("mkdir");
         Self {
             dir,
-            kp: minisign::KeyPair::generate_unencrypted_keypair().expect("keypair"),
+            kp: minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .expect("keypair"),
             server: LoopbackServer::start(Vec::new()).expect("loopback server"),
             host: Arc::new(HttpHost::new()),
             running,
@@ -939,7 +940,8 @@ async fn upd_003_bad_signature_over_http() {
     rig.fake_appimage();
     let good = rig.publish("0.2.0", PAYLOAD);
     let hub = rig.start();
-    let other = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+    let other = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+        .expect("keypair");
     let (by_other, sig_other) =
         signed_manifest_for(&other, "0.2.0", PAYLOAD, &platform_key(), "appimage");
     // The manifest is bumped to a version it was never signed for.
@@ -1226,7 +1228,8 @@ async fn upd_e2e_s3_bad_signature_over_http() {
     let rig = Rig::new();
     rig.fake_appimage();
     // A well-formed release signed by someone else, with its asset on offer.
-    let other = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+    let other = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+        .expect("keypair");
     let (json, sig) = signed_manifest_for(&other, "0.2.0", PAYLOAD, &platform_key(), "appimage");
     rig.serve_manifest(json, sig);
     rig.server.set_route(
@@ -1856,7 +1859,8 @@ async fn upd_e2e_s11_recheck_and_failed_check_keep_offer() {
 
     // Every kind of failed check leaves the offer, its file and its payload exactly as they were,
     // and says so inline.
-    let other = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+    let other = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+        .expect("keypair");
     let (forged, forged_sig) =
         signed_manifest_for(&other, "0.3.0", PAYLOAD, &platform_key(), "appimage");
     let garbage = b"this is not a manifest".to_vec();

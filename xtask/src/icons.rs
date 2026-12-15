@@ -143,11 +143,17 @@ fn asset(root: &Path, relative: impl AsRef<Path>, bytes: Vec<u8>) -> GeneratedAs
 }
 
 fn parse_svg(data: &[u8], system_fonts: bool) -> anyhow::Result<usvg::Tree> {
-    let mut options = usvg::Options::default();
-    if system_fonts {
-        options.fontdb_mut().load_system_fonts();
-    }
-    usvg::Tree::from_data(data, &options).context("invalid SVG")
+    let options = usvg::Options::default();
+    let font = usvg::FontdbResolver::system();
+    let resolvers = if system_fonts {
+        usvg::Resolvers {
+            font: &font,
+            ..usvg::Resolvers::default()
+        }
+    } else {
+        usvg::Resolvers::default()
+    };
+    usvg::Tree::from_data(data, &options, &resolvers).context("invalid SVG")
 }
 
 fn render_png(tree: &usvg::Tree, width: u32, height: u32) -> anyhow::Result<Vec<u8>> {
