@@ -9,6 +9,25 @@ Both changelogs are written only at release time, by the `/release` skill in the
 (REL-011, REL-019): feature pull requests don't edit them. Edit the wording in the release PR
 before merging it.
 
+## [0.5.1] - 2026-12-16
+
+Downloads are unsigned, as in 0.5.0.
+
+### Fixed
+
+- WSLC: WSL 3.0.5 is supported through the native COM interface, alongside 3.0.1 and 3.0.3.
+  Dockering no longer falls back to `wslc.exe` on 3.0.5, so image pulls show their progress, and
+  short command output on the `wslc.exe` fallback is preserved when the child process exits.
+- Linux: the `.tar.gz` archive now includes an `install.sh` script at the archive root that
+  installs `dockering` to `~/.local/bin` and the desktop entry and icon to `~/.local/share`
+  (`PREFIX` overrides the destination; `--uninstall` removes the files), so manual archive
+  installs get an application menu icon.
+
+### Security
+
+- Updated `url` and `serde_json` dependencies to versions that fix security advisories published
+  after 0.5.0.
+
 ## [0.5.0] - 2026-11-18
 
 Downloads are unsigned, as in 0.4.0. This is the first release with the in-app updater: it checks
