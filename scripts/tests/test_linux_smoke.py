@@ -1271,21 +1271,26 @@ class ScriptContractTests(ContractCase):
         self.assertFound(r"The app never starts here[^\n]*\n[^\n]*no update check to disable", macos, "macos-smoke/run.sh")
 
     def test_rel_075_macos_log_allowlist_accepts_both_text_system_module_names(self):
-        """The two duplicate-font warnings are macOS noise under either GPUI module name, and nothing else is."""
+        """The duplicate-font warnings and gpui-component 1.0's missing-font probe are macOS noise, and nothing else is."""
         macos = read(ROOT / "scripts/macos-smoke/run.sh")
         start = macos.index("bad=$(grep -E ' (ERROR|WARN) '")
         line = macos[start : macos.index("\n", start)]
         pattern = re.search(r"grep -v -E '([^']+)'", line)
         self.assertIsNotNone(pattern, "the allowlist grep -v")
         allowed = re.compile(pattern.group(1))
-        for module in ("gpui_macos", "gpui_apple"):
+        for module in ("gpui_macos", "gpui_apple", "gpui_platform_apple"):
             for font in ("System Font Bold", "System Font Regular Italic Bold Italic"):
                 record = f'2026-10-22T22:18:33.279356Z  WARN {module}::text_system: skipping duplicate font "{font}" with PostScript name ".SFNS" in family ".AppleSystemUIFont"'
                 self.assertRegex(record, allowed, record)
+        self.assertRegex(
+            '2026-12-16T06:44:46.147306Z  WARN gpui::text_system: failed to load font Font { family: "gpui-kit-font-that-is-not-installed", features: FontFeatures, fallbacks: None }: no font found',
+            allowed,
+        )
         for record in (
             '2026-10-22T22:18:33Z  WARN gpui_apple::text_system: skipping duplicate font "Menlo Regular" with PostScript name "Menlo" in family "Menlo"',
             '2026-10-22T22:18:33Z  ERROR gpui_apple::text_system: skipping duplicate font "System Font Bold" with PostScript name ".SFNS-Bold" in family ".AppleSystemUIFont"',
             '2026-10-22T22:18:33Z  WARN gpui_apple::window: skipping duplicate font "System Font Bold"',
+            '2026-12-16T06:44:46Z  WARN gpui::text_system: failed to load font Font { family: "Inter", features: FontFeatures }: no font found',
         ):
             self.assertNotRegex(record, allowed, record)
 
