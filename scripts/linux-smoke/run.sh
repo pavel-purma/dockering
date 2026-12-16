@@ -37,11 +37,12 @@ RESULTS="$OUT/results.txt"
 : >"$RESULTS"
 check() { printf '%-22s %-5s %s\n' "$1" "$2" "${3:-}" | tee -a "$RESULTS"; } # name PASS|FAIL|INFO detail
 first() { local f; for f in "$@"; do [ -e "$f" ] && { printf '%s\n' "$f"; return 0; }; done; return 1; } # first existing path
-# known headless noise: no pointer on Xvfb, no cursor theme, no desktop portal on the session bus
+# known headless noise: no pointer on Xvfb, no cursor theme, no desktop portal on the session bus, and gpui-component 1.0 font probes
 noise=(
-  ' ERROR gpui_linux::linux::x11::client: Found no xinput mouse pointers\.'
-  ' WARN gpui_linux::linux::platform: X11: error loading cursor icon'
+  ' ERROR gpui(_platform)?_linux::linux::x11::client: Found no xinput mouse pointers\.'
+  ' WARN gpui(_platform)?_linux::linux::platform: X11: error loading cursor icon'
   ' WARN \{\}\{task_name="org\.freedesktop\.portal\.Settings proxy caching"\}: zbus::proxy: Failed to populate properties cache via GetAll: org\.freedesktop\.DBus\.Error\.[A-Za-z]+'
+  ' WARN gpui::text_system: failed to load font Font \{ family: "(gpui-kit-font-that-is-not-installed|\.SystemUIFont)",'
 )
 noise_re=$(IFS='|'; echo "${noise[*]}")
 

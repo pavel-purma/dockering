@@ -208,19 +208,23 @@ on run argv
     set out to ""
     repeat with e in els
       set r to ""
-      set nm to ""
-      set sel to ""
       try
         set r to role of e
       end try
-      try
-        set nm to name of e
-      end try
-      try
-        set sel to (value of attribute "AXSelected" of e) as string
-      end try
       if r is "AXRow" or r is "AXRadioButton" or r is "AXTextField" or r is "AXButton" then
-        if nm is not missing value and nm is not "missing value" and nm is not "" then set out to out & r & tab & nm & tab & sel & linefeed
+        set nm to ""
+        set sel to ""
+        try
+          set nm to name of e
+        end try
+        if nm is not missing value and nm is not "missing value" and nm is not "" then
+          if r is "AXRow" then
+            try
+              set sel to (value of attribute "AXSelected" of e) as string
+            end try
+          end if
+          set out to out & r & tab & nm & tab & sel & linefeed
+        end if
       end if
     end repeat
     return out
@@ -248,7 +252,7 @@ on run argv
   end tell
 end run
 EOS
-ax_dump() { tmo 60 osascript "$AX_SCRIPT" "$1" 2>/dev/null; }
+ax_dump() { tmo 90 osascript "$AX_SCRIPT" "$1" 2>/dev/null; }
 # page_ok <pid> <page>: prints a short reason and returns 0 when the sidebar row of <page> is selected. Only that is asserted: the
 # roles of the controls on each page were not observed on a Mac yet, so they go to ax-<page>.txt for the next review.
 page_ok() {
@@ -523,8 +527,9 @@ if [ "$SCENARIO" = demo ]; then
   if grep -q 'engine connected engine=demo' "$OUT/dockering.log"; then check demo_engine PASS "engine connected engine=demo"; else check demo_engine FAIL "the demo engine never connected"; fi
 fi
 # known macOS noise: two duplicate system fonts that the text system skips (the module is gpui_macos
-# before gpui-kit 0.7.3 and gpui_apple after it)
-bad=$(grep -E ' (ERROR|WARN) ' "$OUT/dockering.log" | grep -v -E ' WARN gpui_(macos|apple)::text_system: skipping duplicate font "System Font (Bold|Regular Italic Bold Italic)"' | head -n 5)
+# before gpui-kit 0.7.3, gpui_apple through 0.12, and gpui_platform_apple from 1.0) and
+# gpui-component 1.0's intentional missing-font probe
+bad=$(grep -E ' (ERROR|WARN) ' "$OUT/dockering.log" | grep -v -E ' WARN (gpui_(platform_)?(macos|apple)::text_system: skipping duplicate font "System Font (Bold|Regular Italic Bold Italic)"|gpui::text_system: failed to load font Font \{ family: "gpui-kit-font-that-is-not-installed",)' | head -n 5)
 if [ -z "$bad" ]; then check log_clean PASS; else
   check log_clean FAIL "$(printf '%s\n' "$bad" | head -n 1 | cut -c1-160)"
   printf '%s\n' "$bad" | cut -c1-200
