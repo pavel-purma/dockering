@@ -102,6 +102,58 @@ These unchecked gates do not alter any historical release result below.
 - [ ] Attach exact commit, artifact, OS and architecture to each result. Linux runs and mocks do not complete the Windows items.
 - [ ] First updater release installed by hand (v0.5.0, 2026-11-18), then a second release updates it by itself.
 
+## v0.5.1 (unsigned)
+
+Released from `main` at `e770b47` as workspace version `0.5.1`: `fix` commits since `v0.5.0` (WSL 3.0.5 native COM ABI support #86, Linux `.tar.gz` `install.sh` #87) plus dependency and security updates (#94, #104) make this a patch bump under REL-011.
+
+### Before execution
+
+- [x] The maintainer approved the release (preparation PR, merge, tag, build, draft verification, publication): "Open the release PR and proceed through build & draft verification" / "Publish v0.5.1 now, record it, and submit to winget", 2026-12-16.
+- [x] Preparation [PR #105](https://github.com/pavel-purma/dockering/pull/105) merged as `e770b47`; its checks passed ([run](https://github.com/pavel-purma/dockering/actions/runs/49731508926)).
+- [x] Workspace version and `CHANGELOG.md` match `v0.5.1`; the changelog date (`2026-12-16`) matches the UTC publication date.
+- [x] Before the tag: `main` was `e770b47`, no tag or release for `v0.5.1` existed, no release run was active.
+- [x] Channel: `PUBLIC_RELEASES=unset`, `UPDATER=all`, `WINDOWS_SIGNING=unset`, `MACOS_SIGNING=unset`, `WINDOWS_SIGNER_SUBJECT=unset`; so OS-unsigned, updater `all`, manifest unsigned (`sign_manifest=false`, `keys.rs` empty, ADR-0007).
+- [x] Third-party notices are current (CI checks this).
+
+### Draft verification
+
+- [x] The release matrix passed on all six targets ([run](https://github.com/pavel-purma/dockering/actions/runs/49733652391)).
+- [x] `scripts/verify-release.ps1 -Expect Unsigned -Updater all -LaunchSmoke`: `RESULT 68 checks: 67 passed, 0 failed, 1 skipped`.
+- [x] Update channel (REL-084): the `updater-evidence-0.5.1` artifact of the release run has six files, every one `updater=true` and `seam=false`; `cargo xtask verify-update-artifacts --assets target/release-review/v0.5.1 --version 0.5.1 --updater all`: passed (no `.minisig` and no public key in `keys.rs`, schema 1, version `0.5.1`, six entries match kind/URL/size/SHA-256).
+- [x] Exactly 15 files (unsigned manifest, no `.minisig`); all 14 `SHA256SUMS` entries and the six-platform manifest match.
+- [x] All 15 attestations pass `gh attestation verify` with source digest `e770b477d33009f2763e5c2059ac0cb131a42fa3`, ref `refs/tags/v0.5.1`, the `release.yml` signer, self-hosted runners denied.
+- [x] Notes identify unsigned downloads and carry the sentence for the update channel (*Dockering checks for updates in these builds…*).
+- [ ] OS-signed only: every Windows executable and installer is `Valid`, timestamped, SHA-256, one signer `<subject>`. *(Not applicable: unsigned release.)*
+- [x] Windows CI installer tests passed for x64 and ARM64, per user and `/ALLUSERS` (they do not start the application).
+- [x] Launch check on this machine (profile written by `0.5.0`, then `--demo`): ran and passed (both stayed up 10 s, opened `'Dockering'`, exited 0, wrote no crash report, profile restored byte-for-byte).
+- [ ] Windows machine: install over the previous release, launch from the Start Menu, Docker connection, uninstall.
+- [ ] macOS machine (a physical Mac): mount the DMG, copy and launch the app, Docker-compatible connection. Install, launch, the page walk, quit and Gatekeeper's dialog on a quarantined copy are covered by the macOS smoke runs, which use `--demo` and a hosted runner.
+- [x] **Draft gate** (before publication, on the draft's own files): `Linux smoke` run ([49745298911](https://github.com/pavel-purma/dockering/actions/runs/49745298911)) and `macOS smoke` run ([49745304139](https://github.com/pavel-purma/dockering/actions/runs/49745304139)) for `v0.5.1` (after [PR #106](https://github.com/pavel-purma/dockering/pull/106) updated the smoke log filters and Intel macOS AX query for GPUI Kit 1.0). Linux: all four legs passed (`ubuntu-24.04`, `ubuntu-26.04`, `fedora`, `arch`). macOS: all three legs passed (`macos-15`, `macos-15-intel`, `macos-26`). Visually reviewed Ubuntu 24.04, Fedora and Arch contact sheets and macOS 15 Intel and macOS 26 Apple silicon screenshots (Ubuntu 26.04 and macOS 15 Apple silicon were not rendered due to the session's 10-image view cap).
+- [ ] Real Linux machine (not a container): launch the app with the machine's GPU driver and connect to Docker. Install and launch in clean containers are covered by the Linux smoke runs, which use `--demo` and software rendering.
+- [ ] Application sanity: containers, detail and logs, terminal, one lifecycle operation, images, volumes, networks, engine switching, Settings, keyboard navigation.
+- [ ] WSL and WSLC recorded separately: Run from Images, container ports and Inspect, terminal. Hosted CI does not verify these.
+
+### Publication
+
+- [x] Draft and notes reviewed; the maintainer's approval covers publication.
+- [x] The existing draft was published; no assets were replaced.
+- [x] Published as `v0.5.1`, stable/latest, `draft=false`, at `2026-12-16T07:47:12Z`.
+- [x] `verify-release.ps1 -Updater all -Published`: `RESULT 70 checks: 68 passed, 0 failed, 2 skipped`; every version-pinned URL and `latest` URL returned HTTP 206; the latest API returns `v0.5.1` with all 15 assets.
+- [x] `Linux smoke` run for the published `v0.5.1` from `main` ([49747858497](https://github.com/pavel-purma/dockering/actions/runs/49747858497)): all four legs (`ubuntu-24.04`, `ubuntu-26.04`, `fedora`, `arch`) plus `harness self-test` passed (`libc_floor` INFO). The auto-triggered tag run ([49746925957](https://github.com/pavel-purma/dockering/actions/runs/49746925957)) checked out `v0.5.1` before PR #106 and failed only on pre-#106 `log_clean` filters.
+- [x] `macOS smoke` run for the published `v0.5.1` from `main` ([49747864230](https://github.com/pavel-purma/dockering/actions/runs/49747864230)): all three legs (`macos-15`, `macos-15-intel`, `macos-26`) passed (`bundle_seal` INFO on Apple silicon). The auto-triggered tag run ([49746925983](https://github.com/pavel-purma/dockering/actions/runs/49746925983)) checked out `v0.5.1` before PR #106 and failed only on pre-#106 `log_clean` filters.
+- [x] README download text and the release table in `docs/release.md` point to 0.5.1.
+- [x] The `winget` workflow run: skipped ([49746926000](https://github.com/pavel-purma/dockering/actions/runs/49746926000); `PUBLIC_RELEASES`/`WINGET_ENABLED` unset).
+
+### Evidence for v0.5.1
+
+Exact release commit: [`e770b477d33009f2763e5c2059ac0cb131a42fa3`](https://github.com/pavel-purma/dockering/commit/e770b477d33009f2763e5c2059ac0cb131a42fa3). Exact-commit CI: [49733618645](https://github.com/pavel-purma/dockering/actions/runs/49733618645) (green on first attempt). Release run: [49733652391](https://github.com/pavel-purma/dockering/actions/runs/49733652391) (green on first attempt).
+Pre-release `main` CI run [49682514900](https://github.com/pavel-purma/dockering/actions/runs/49682514900) on `d3620cd` hit the known flaky test `view_tests_m6::net_004_prune_unused_networks` alone on `test (ubuntu-24.04)` and passed on one `--failed` rerun (recorded as a flake, not a clean pass). The first draft-gate smoke runs ([49737390328](https://github.com/pavel-purma/dockering/actions/runs/49737390328), [49737395410](https://github.com/pavel-purma/dockering/actions/runs/49737395410)) caught stale `log_clean` module names (`gpui_linux`/`gpui_apple` vs GPUI 0.3's `gpui_platform_linux`/`gpui_platform_apple` and `gpui-component` 1.0's missing-font probe) plus slow Intel macOS AX traversal; [PR #106](https://github.com/pavel-purma/dockering/pull/106) fixed the smoke scripts on `main`, after which both draft-gate runs and `main`-dispatched published runs passed on every leg.
+
+### Open items
+
+- Real-machine Windows installer/upgrade, live `0.5.0` → `0.5.1` in-app self-update (spike W1 / Planned updater gates), physical Mac and Linux desktop checks, and manual WSL/WSLC walkthroughs remain unchecked.
+- Published smoke-run screenshots (`49747858497`, `49747864230`) were not visually re-opened (same binaries as the reviewed draft-gate screenshots).
+
 ## v0.5.0 (unsigned, first updater release)
 
 Released from `main` at `ffb9f4a` as workspace version `0.5.0`: `feat` commits since `v0.4.0` (WSL 3.0.3 on the native COM interface, the engine picker in the sidebar, the unsigned updater channel) make this a minor bump under REL-011. The first release built with the updater (`UPDATER=all`, unsigned manifest).

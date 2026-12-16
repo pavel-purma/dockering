@@ -12,6 +12,7 @@ REL-018). The rest of this page is what it automates, so a maintainer can follow
 
 | Release | Published | Release commit | Record |
 |---|---|---|---|
+| [0.5.1](https://github.com/pavel-purma/dockering/releases/tag/v0.5.1) | 2026-12-16 07:47 UTC | [`e770b47`](https://github.com/pavel-purma/dockering/commit/e770b477d33009f2763e5c2059ac0cb131a42fa3) | [checklist](release-checklist.md#evidence-for-v051); WSL 3.0.5 COM ABI, Linux `.tar.gz` `install.sh`, GPUI Kit 1.0 |
 | [0.5.0](https://github.com/pavel-purma/dockering/releases/tag/v0.5.0) | 2026-11-18 08:18 UTC | [`ffb9f4a`](https://github.com/pavel-purma/dockering/commit/ffb9f4a5f6f5f9e2b7f66073f07b9f933f832b1a) | [checklist](release-checklist.md#evidence-for-v050); first release with the updater (unsigned manifest) |
 | [0.4.0](https://github.com/pavel-purma/dockering/releases/tag/v0.4.0) | 2026-10-23 07:37 UTC | [`6569447`](https://github.com/pavel-purma/dockering/commit/6569447b58d33b9cc9f9a2fca02d0fc862e6c64f) | [checklist](release-checklist.md#evidence-for-v040) |
 | [0.3.0](https://github.com/pavel-purma/dockering/releases/tag/v0.3.0) | 2026-10-11 17:29 UTC | [`7bef9c1`](https://github.com/pavel-purma/dockering/commit/7bef9c151f8246801a6d00a10a64e1157e8cda35) | [checklist](release-checklist.md#evidence-for-v030) |
