@@ -12,8 +12,7 @@ use dk_core::{ContainerSummary, EngineFactory};
 use dk_hub::{Config, EngineHub, HubHandle, HubOptions, Paths, UiState};
 use gpui_kit::base::Root;
 use gpui_kit::{
-    AnyWindowHandle, App, AppContext, Bounds, Entity, Point, Size, TestAppContext, Window,
-    WindowBounds, WindowHandle, WindowOptions, px,
+    AnyWindowHandle, App, AppContext, Entity, Size, TestAppContext, Window, WindowHandle, px,
 };
 
 use crate::pages::containers::ContainersPage;
@@ -90,21 +89,17 @@ pub fn start_with_factories(
     .expect("hub starts");
     let config = setup.config;
     let hub2 = hub.clone();
-    let (window, shell) = cx.update(|cx| {
+    cx.update(|cx| {
         gpui_kit::init(cx);
         crate::app::init(hub2, config, true, cx);
-        let bounds = Bounds::new(Point::default(), Size::new(px(1280.), px(800.)));
-        let (window, shell) = gpui_kit::open_window(
-            WindowOptions {
-                window_bounds: Some(WindowBounds::Windowed(bounds)),
-                ..Default::default()
-            },
-            cx,
-            |window, cx| cx.new(|cx| AppShell::new(window, cx)),
-        )
-        .expect("open test window");
-        (window.downcast::<Root>().expect("Base Root"), shell)
     });
+    let mut shell = None;
+    let window = cx.open_window(Size::new(px(1280.), px(800.)), |window, cx| {
+        let view = cx.new(|cx| AppShell::new(window, cx));
+        shell = Some(view.clone());
+        Root::new(view, window, cx)
+    });
+    let shell = shell.expect("open test window");
     Harness {
         hub,
         engine,

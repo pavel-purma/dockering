@@ -137,35 +137,42 @@ pub fn run(boot: Boot) {
             });
             shell
         });
-        let (window, shell) = match opened {
-            Ok(v) => v,
-            Err(err) => {
-                tracing::error!(%err, "failed to open the main window");
-                cx.quit();
-                return;
-            }
-        };
-        let _ = &shell;
 
-        // SHL-022: later launches ask us to focus.
-        if let Some(mut rx) = instance.as_mut().and_then(|g| g.take_focus_requests()) {
-            cx.spawn(async move |cx| {
+        let main_window = std::rc::Rc::new(std::cell::Cell::new(None));
+        let main_window_for_open = main_window.clone();
+        let focus_requests = instance.as_mut().and_then(|g| g.take_focus_requests());
+        cx.spawn(async move |cx| {
+            let (window, shell) = match opened.await {
+                Ok(v) => v,
+                Err(err) => {
+                    tracing::error!(%err, "failed to open the main window");
+                    cx.update(|cx| cx.quit());
+                    return;
+                }
+            };
+            let _ = &shell;
+            main_window_for_open.set(Some(window));
+
+            // SHL-022: later launches ask us to focus.
+            if let Some(mut rx) = focus_requests {
                 while rx.next().await.is_some() {
                     cx.update(|cx| {
                         cx.activate(true);
                         let _ = window.update(cx, |_, window, _| window.activate_window());
                     });
                 }
-            })
-            .detach();
-        }
+            }
+        })
+        .detach();
 
         // Keep the guard alive for the app's lifetime.
         let guard = instance.take();
         let hub_for_quit = shutdown_hub.clone();
         cx.on_app_quit(move |cx| {
             let _ = &guard;
-            let _ = window.update(cx, |_, window, cx| save_window_bounds(window, cx));
+            if let Some(window) = main_window.get() {
+                let _ = window.update(cx, |_, window, cx| save_window_bounds(window, cx));
+            }
             hub_for_quit.shutdown();
             async {}
         })

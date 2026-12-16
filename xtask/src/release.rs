@@ -725,7 +725,7 @@ pub fn run_gen_update_keys(args: &[String]) -> anyhow::Result<()> {
         }
     }
     for name in ["current", "next"] {
-        let kp = minisign::KeyPair::generate_unencrypted_keypair()
+        let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
             .map_err(|e| anyhow::anyhow!("key generation failed: {e}"))?;
         let sk_box = kp
             .sk
@@ -924,7 +924,8 @@ mod tests {
 
     #[test]
     fn upd_003_signed_manifest_verifies() {
-        let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+            .unwrap();
         let sig = sign_bytes(&kp.sk, b"{\"schema\":1}").unwrap();
         let sig_box = minisign::SignatureBox::from_string(&sig).unwrap();
         minisign::verify(
@@ -995,8 +996,10 @@ mod tests {
     #[test]
     fn upd_003_verify_manifest_finds_the_signing_key() {
         let (current, next) = (
-            minisign::KeyPair::generate_unencrypted_keypair().unwrap(),
-            minisign::KeyPair::generate_unencrypted_keypair().unwrap(),
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap(),
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap(),
         );
         let manifest = b"{\"schema\":1}";
         let keys = parse_public_keys(&keys_source(&[
@@ -1011,14 +1014,17 @@ mod tests {
         assert!(verifying_key(b"{\"schema\":2}", &by_current, &keys).is_err());
         assert!(verifying_key(manifest, "not a signature", &keys).is_err());
         assert!(verifying_key(manifest, &by_current, &[]).is_err());
-        let stranger = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let stranger =
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap();
         let by_stranger = sign_bytes(&stranger.sk, manifest).unwrap();
         assert!(verifying_key(manifest, &by_stranger, &keys).is_err());
     }
 
     #[test]
     fn upd_003_generated_keys_sign_through_the_ci_path() {
-        let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+            .unwrap();
         let text = kp
             .sk
             .to_box(Some("Dockering update signing key (secret)"))
@@ -1035,7 +1041,11 @@ mod tests {
 
     #[test]
     fn upd_003_encrypted_key_needs_its_password() {
-        let kp = minisign::KeyPair::generate_encrypted_keypair(Some("pw".into())).unwrap();
+        let kp = minisign::KeyPair::generate_encrypted_keypair(
+            minisign::KeyAlgorithm::Ed25519,
+            Some("pw".into()),
+        )
+        .unwrap();
         let text = kp.sk.to_box(None).unwrap().into_string();
         let sk = load_secret_key(&text, Some("pw".into())).unwrap();
         let sig = sign_bytes(&sk, b"manifest").unwrap();
@@ -1047,14 +1057,17 @@ mod tests {
         assert!(missing.contains(KEY_PASSWORD_ENV), "{missing}");
         assert!(load_secret_key(&text, Some("wrong".into())).is_err());
         // an unencrypted key with a password set is refused rather than silently accepted
-        let plain = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let plain =
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap();
         let plain = plain.sk.to_box(None).unwrap().into_string();
         assert!(load_secret_key(&plain, Some("pw".into())).is_err());
     }
 
     #[test]
     fn upd_003_verify_manifest_accepts_a_whole_pub_file() {
-        let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let kp = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+            .unwrap();
         let file = kp.pk.to_box().unwrap().into_string();
         let sig = sign_bytes(&kp.sk, b"manifest").unwrap();
         assert_eq!(verifying_key(b"manifest", &sig, &[file]).unwrap(), 0);
@@ -1083,8 +1096,14 @@ mod tests {
             fs::create_dir_all(root.join("assets")).unwrap();
             let fixture = Self {
                 root,
-                current: minisign::KeyPair::generate_unencrypted_keypair().unwrap(),
-                next: minisign::KeyPair::generate_unencrypted_keypair().unwrap(),
+                current: minisign::KeyPair::generate_unencrypted_keypair(
+                    minisign::KeyAlgorithm::Ed25519,
+                )
+                .unwrap(),
+                next: minisign::KeyPair::generate_unencrypted_keypair(
+                    minisign::KeyAlgorithm::Ed25519,
+                )
+                .unwrap(),
             };
             for (key, name, _) in PLATFORMS {
                 fs::write(
@@ -1175,7 +1194,9 @@ mod tests {
         assert!(error.contains("does not verify"), "{error}");
 
         // A key nobody compiled in is no better than a bad signature.
-        let stranger = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let stranger =
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap();
         fixture.sign_with(&stranger.sk);
         let error = fixture.failure(Updater::All);
         assert!(error.contains("does not verify"), "{error}");

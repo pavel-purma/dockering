@@ -57,7 +57,7 @@ impl Segment {
     }
 }
 
-#[derive(IntoElement)]
+#[derive(gpui_kit::IntoElement)]
 pub struct Segmented {
     id: ElementId,
     segments: Vec<Segment>,

@@ -10,10 +10,10 @@ use std::time::Duration;
 use dk_terminal::actions::{Copy, Paste, ScrollPageUp};
 use dk_terminal::{TerminalConfig, TerminalEvent, TerminalView};
 use futures::channel::mpsc::UnboundedReceiver;
+use gpui_kit::base::Root;
 use gpui_kit::test::TestWindowExt;
 use gpui_kit::{
-    AnyWindowHandle, AppContext as _, Bounds, ClipboardItem, Entity, Focusable, Point,
-    TestAppContext, WindowBounds, WindowOptions, px, size,
+    AnyWindowHandle, AppContext as _, ClipboardItem, Entity, Focusable, TestAppContext, px, size,
 };
 
 struct Harness {
@@ -25,20 +25,15 @@ struct Harness {
 fn open(cx: &mut TestAppContext) -> Harness {
     cx.update(gpui_kit::init);
     cx.update(|cx| cx.bind_keys(dk_terminal::default_key_bindings()));
-    let (window, view) = cx.update(|cx| {
-        gpui_kit::open_window(
-            WindowOptions {
-                window_bounds: Some(WindowBounds::Windowed(Bounds {
-                    origin: Point::default(),
-                    size: size(px(800.), px(480.)),
-                })),
-                ..Default::default()
-            },
-            cx,
-            |window, cx| cx.new(|cx| TerminalView::new(TerminalConfig::default(), window, cx)),
-        )
-        .expect("open test window")
-    });
+    let mut view = None;
+    let window: AnyWindowHandle = cx
+        .open_window(size(px(800.), px(480.)), |window, cx| {
+            let v = cx.new(|cx| TerminalView::new(TerminalConfig::default(), window, cx));
+            view = Some(v.clone());
+            Root::new(v, window, cx)
+        })
+        .into();
+    let view = view.expect("open test window");
     let events = cx.events(&view);
     cx.update_window(window, |_, window, cx| {
         let focus = view.read(cx).focus_handle(cx);

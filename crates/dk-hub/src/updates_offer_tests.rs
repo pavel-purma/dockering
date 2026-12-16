@@ -817,7 +817,8 @@ async fn upd_017_failed_check_keeps_offer() {
     assert!(f.payload("0.2.0").exists());
 
     // A manifest signed by another key doesn't verify: a failed check too.
-    let other = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+    let other = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+        .expect("keypair");
     let forged = signed_manifest_for(&other, "0.3.0", FILE, &platform_key(), "inno");
     *lock(&f.source.inner.manifest) = Ok(forged);
     assert!(hub.check_for_updates().await.is_err());
@@ -1140,7 +1141,8 @@ async fn upd_017_restore_rejects_a_forged_offer_file_and_deletes_it() {
     // An offer.json whose signature isn't from a trusted key is not restored (UPD-017 (1)),
     // and isn't worth keeping.
     let mut offer = stored(&f).expect("offer.json");
-    let other = minisign::KeyPair::generate_unencrypted_keypair().expect("keypair");
+    let other = minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+        .expect("keypair");
     offer.signature = signed_manifest_for(&other, "0.2.0", FILE, &platform_key(), "inno").1;
     offer::write(&f.updates_dir(), &offer).expect("write");
     let hub = f.start();

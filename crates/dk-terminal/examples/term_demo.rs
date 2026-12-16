@@ -14,7 +14,7 @@ use dk_terminal::{TerminalConfig, TerminalEvent, TerminalView};
 use gpui_kit::component::{Theme, ThemeMode};
 use gpui_kit::{
     AppContext, Bounds, Context, Entity, Focusable, IntoElement, Keystroke, ParentElement, Render,
-    Styled, Subscription, Task, Window, WindowBounds, WindowOptions, div, px, size,
+    Styled, Subscription, Task, TaskExt as _, Window, WindowBounds, WindowOptions, div, px, size,
 };
 
 struct Demo {
@@ -253,9 +253,9 @@ fn main() {
                 ..Default::default()
             },
             cx,
-            |window, cx| cx.new(|cx| Demo::new(perf, window, cx)),
+            move |window, cx| cx.new(|cx| Demo::new(perf, window, cx)),
         )
-        .expect("open window");
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

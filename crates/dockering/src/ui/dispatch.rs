@@ -48,7 +48,7 @@ pub fn dispatch_from(origin: &FocusHandle, action: &dyn Action, window: &mut Win
     let origin = origin.clone();
     let action = action.boxed_clone();
     window.defer(cx, move |window, cx| {
-        if window.is_action_available_in(action.as_ref(), &origin) {
+        if window.is_action_available_in(action.as_ref(), &origin, cx) {
             origin.dispatch_action(action.as_ref(), window, cx);
         } else {
             window.dispatch_action(action, cx);
