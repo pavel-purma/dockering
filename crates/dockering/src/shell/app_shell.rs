@@ -735,7 +735,7 @@ impl AppShell {
             let store = cx.new(|cx| EngineStore::new(hub, id, interval, cx));
             self.store_subs = vec![
                 cx.observe(&store, |_, _, cx| cx.notify()),
-                cx.subscribe(&store, |_, _, _: &EngineStoreEvent, cx| cx.notify()),
+                cx.subscribe_in(&store, window, Self::on_store_event),
             ];
             self.store = Some(store);
         }
@@ -1107,7 +1107,36 @@ impl AppShell {
             .is_some_and(|s| matches!(s.state, EngineState::Stopped) && s.start_prompt.is_some())
     }
 
+    fn on_store_event(
+        &mut self,
+        store: &Entity<EngineStore>,
+        event: &EngineStoreEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if let EngineStoreEvent::Changed(col) = event
+            && self.page_list.map(page_collection) == Some(*col)
+            && store.read(cx).count(*col).is_some()
+            && self.overlay() == Overlay::None
+            && !window.has_active_dialog(cx)
+            && let Some(primary) = self.page.primary_focus(cx)
+        {
+            // While a list page showed its skeleton or error panel, focus either fell back to
+            // `content_focus` or stayed on the unrendered `primary` handle. Once data arrives,
+            // give focus to the table before `ensure_focus_rendered` can bounce it back to
+            // `content_focus` (KBD-007). Never move focus off a real control (SHL-004).
+            let stranded = window.focused(cx).is_some_and(|f| {
+                f == self.content_focus || (f == primary && window.context_stack().is_empty())
+            });
+            if stranded {
+                self.focus_page_pending.set(true);
+            }
+        }
+        cx.notify();
+    }
+
     fn focus_page(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.last_focus = None;
         match self.primary_focus(cx) {
             Some(h) => window.focus(&h, cx),
             None => window.focus(&self.content_focus, cx),
@@ -1121,6 +1150,18 @@ impl AppShell {
         let Some(f) = window.focused(cx) else {
             return;
         };
+        // If focus fell back to `content_focus` while the page's primary control was absent
+        // (skeleton / error panel) and that control is now in the frame, restore it (KBD-007).
+        if f == self.content_focus
+            && self.overlay() == Overlay::None
+            && !window.has_active_dialog(cx)
+            && let Some(primary) = self.primary_focus(cx)
+            && self.content_focus.contains(&primary, window)
+        {
+            self.last_focus = Some(primary.clone());
+            window.focus(&primary, cx);
+            return;
+        }
         // Only judge a handle that was already focused when the last frame was drawn; a
         // handle focused since then (a popup or input opening) has no node yet.
         let seen = self.last_focus.replace(f.clone());
@@ -2424,6 +2465,15 @@ impl Render for AppShell {
             .when_some(self.overflow_menu.as_ref(), |this, m| {
                 this.child(m.render())
             })
+    }
+}
+
+fn page_collection(page: Page) -> Collection {
+    match page {
+        Page::Containers => Collection::Containers,
+        Page::Images => Collection::Images,
+        Page::Volumes => Collection::Volumes,
+        Page::Networks => Collection::Networks,
     }
 }
 
