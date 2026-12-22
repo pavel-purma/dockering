@@ -1032,6 +1032,121 @@ fn net_004_prune_unused_networks(cx: &mut TestAppContext) {
 }
 
 #[gpui_kit::test]
+fn kbd_007_slow_list_load_restores_page_focus(cx: &mut TestAppContext) {
+    use std::time::Duration;
+    let slow = dk_core::fake::FakeEngine::new("slow-engine");
+    slow.set_networks(vec![
+        dk_core::fake::fixtures::network("bridge", "bridge"),
+        dk_core::fake::fixtures::network("legacy-net", "bridge"),
+    ]);
+    slow.set_latency(Duration::from_millis(80));
+    let h = start(
+        cx,
+        Setup {
+            extra_engines: vec![slow],
+            ..Default::default()
+        },
+    );
+    h.wait_containers(cx);
+    // Navigate to Networks and switch to the slow engine so `NetworksPage` spends multiple
+    // frames on its skeleton while `list_networks` is in flight (`ensure_focus_rendered`
+    // falls back to `content_focus`).
+    let _ = h.goto::<NetworksPage>(cx, Route::Networks);
+    h.update(cx, |_, window, cx| {
+        window.dispatch_action(
+            Box::new(crate::actions::SwitchEngine {
+                id: "slow-engine".into(),
+            }),
+            cx,
+        )
+    });
+    h.wait_until(cx, "switched to slow-engine networks page", |_, cx| {
+        h.shell
+            .read(cx)
+            .store()
+            .is_some_and(|s| s.read(cx).engine_id().as_str() == "slow-engine")
+            && matches!(
+                h.shell.read(cx).page(),
+                crate::shell::ShellPage::Dyn(p) if p.downcast::<NetworksPage>().is_some()
+            )
+    });
+    let page = h.dyn_page::<NetworksPage>(cx).expect("networks page");
+    // Draw several skeleton frames so `ensure_focus_rendered` falls back to `content_focus`.
+    for _ in 0..4 {
+        h.draw(cx);
+    }
+    h.wait_until(cx, "slow network rows", |_, cx| {
+        !page.read(cx).table().read(cx).model(cx).rows().is_empty()
+    });
+    h.wait_until(cx, "slow network capabilities", |_, cx| {
+        h.shell.read(cx).store().is_some_and(|s| {
+            s.read(cx)
+                .capabilities()
+                .contains(Capabilities::NETWORK_MGMT)
+        })
+    });
+    // Without manually refocusing the table, page-scoped actions must reach NetworksPage.
+    h.update(cx, |_, window, cx| {
+        window.dispatch_action(Box::new(crate::actions::list::Prune), cx)
+    });
+    assert!(
+        h.has_dialog(cx),
+        "page focus should return to the table once first load completes"
+    );
+    h.shutdown();
+}
+
+#[gpui_kit::test]
+fn kbd_007_slow_list_load_does_not_steal_sidebar_focus(cx: &mut TestAppContext) {
+    use std::time::Duration;
+    let slow = dk_core::fake::FakeEngine::new("slow-engine");
+    slow.set_networks(vec![dk_core::fake::fixtures::network(
+        "legacy-net",
+        "bridge",
+    )]);
+    slow.set_latency(Duration::from_millis(80));
+    let h = start(
+        cx,
+        Setup {
+            extra_engines: vec![slow],
+            ..Default::default()
+        },
+    );
+    h.wait_containers(cx);
+    let _ = h.goto::<NetworksPage>(cx, Route::Networks);
+    h.update(cx, |_, window, cx| {
+        window.dispatch_action(
+            Box::new(crate::actions::SwitchEngine {
+                id: "slow-engine".into(),
+            }),
+            cx,
+        )
+    });
+    h.wait_until(cx, "switched to slow-engine networks page", |_, cx| {
+        h.shell
+            .read(cx)
+            .store()
+            .is_some_and(|s| s.read(cx).engine_id().as_str() == "slow-engine")
+            && matches!(
+                h.shell.read(cx).page(),
+                crate::shell::ShellPage::Dyn(p) if p.downcast::<NetworksPage>().is_some()
+            )
+    });
+    let page = h.dyn_page::<NetworksPage>(cx).expect("networks page");
+    // Move focus to the sidebar while Networks is still on its skeleton.
+    let sidebar = h.read(cx, |s, _, _| s.sidebar_focus().clone());
+    h.focus(cx, &sidebar);
+    h.wait_until(cx, "slow network rows", |_, cx| {
+        !page.read(cx).table().read(cx).model(cx).rows().is_empty()
+    });
+    assert!(
+        h.is_focused(cx, &sidebar),
+        "arriving list data must not steal focus from another region"
+    );
+    h.shutdown();
+}
+
+#[gpui_kit::test]
 fn net_003_detail_tabs_and_container_links(cx: &mut TestAppContext) {
     use crate::nav::NetworkTab;
     use crate::pages::network_detail::NetworkDetailPage;
