@@ -1038,8 +1038,9 @@ fn kbd_039_group_by_none_flattens(cx: &mut TestAppContext) {
     let page = h.wait_containers(cx);
     h.focus_table(cx);
     h.press(cx, "secondary-shift-g");
-    // Pick "None" from the menu (third item, after Combined and Compose project).
-    h.press(cx, "down down down enter");
+    // Pick "None" from the menu (third item; Combined is checked and highlighted on open,
+    // so two Downs move past Compose project to None).
+    h.press(cx, "down down enter");
     h.wait_until(cx, "flat list", |_, cx| {
         page.read(cx)
             .table()
@@ -1079,9 +1080,14 @@ fn hub_group_by(h: &crate::testing::Harness) -> dk_core::grouping::GroupBy {
 }
 
 /// Opens the group-by menu and picks the `n`-th item with the keyboard (1 = first).
+/// GPUI Kit 1.2 opens checked menus with the active item highlighted, so `Home` anchors at
+/// item 1 before stepping down `n - 1` times.
 fn pick_group_by(h: &crate::testing::Harness, cx: &mut TestAppContext, n: usize) {
     h.press(cx, "secondary-shift-g");
-    h.press(cx, &vec!["down"; n].join(" "));
+    h.press(cx, "home");
+    if n > 1 {
+        h.press(cx, &vec!["down"; n - 1].join(" "));
+    }
     h.press(cx, "enter");
 }
 
